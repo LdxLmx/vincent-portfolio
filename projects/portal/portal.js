@@ -434,6 +434,7 @@
     frame = 0;
     chime?.ctx.suspend();
   };
+  $("#index").disabled = false;
   $("#close").onclick = () => dialog.close();
   dialog.onclose = () => {
     if (chime) chime.ctx.resume();

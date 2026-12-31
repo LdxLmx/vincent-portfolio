@@ -96,6 +96,10 @@ footer svg {
   stroke-width: 1.8;
   fill: none;
 }
+#index:disabled {
+  opacity: .45;
+  cursor: progress;
+}
 button:active {
   scale: 0.96;
 }
