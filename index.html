@@ -1,0 +1,1183 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#0a0807" />
+    <meta
+      name="description"
+      content="李东晓 · 厦门 · AI 产品工程师求职中。探索我的 Web、Swift 原生开发与本地 AI 工作台。"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="李东晓 — AI 产品工程师" />
+    <meta property="og:description" content="李东晓 · 厦门 · AI 产品工程师求职作品集：Web、Swift 原生开发与本地优先 AI 智能体工作台 GAIA。" />
+    <meta property="og:image" content="assets/og-home.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <title>李东晓 — AI 产品工程师</title>
+    <link rel="icon" href="assets/v.svg" />
+    <script>
+      // Chrome blocks crossorigin font preloads from a local file URL.
+      if (location.protocol !== "file:") {
+        const font = document.createElement("link");
+        Object.assign(font, { rel: "preload", href: "assets/anton.woff2", as: "font",
+          type: "font/woff2", crossOrigin: "anonymous" });
+        document.head.append(font);
+      }
+    </script>
+    <link rel="preload" as="image" href="assets/mountain-mist.webp" />
+    <link rel="stylesheet" href="styles/style.css" />
+    <link rel="stylesheet" href="styles/opening.css" />
+    <script>
+      // A reload restarts the narrative. A fresh deep link still opens its chapter.
+      const navigation = performance.getEntriesByType("navigation")[0];
+      const reloading = navigation ? navigation.type === "reload" : performance.navigation?.type === 1;
+      if (reloading) {
+        history.scrollRestoration = "manual";
+        if (location.hash) history.replaceState(history.state, "", location.href.split("#")[0]);
+        window.addEventListener("pageshow", () => {
+          window.scrollTo({top: 0, left: 0, behavior: "instant"});
+        }, {once: true});
+      }
+      if (location.hash && !reloading) {
+        const root = document.documentElement;
+        root.style.scrollBehavior = "auto";
+        window.addEventListener("pageshow", () => {
+          requestAnimationFrame(() => root.style.removeProperty("scroll-behavior"));
+        }, {once: true});
+      }
+      if (
+        (!location.hash || location.hash === "#home") &&
+        !matchMedia("(prefers-reduced-motion: reduce)").matches
+      ) {
+        document.documentElement.classList.add("booting");
+        window.bootFallback = setTimeout(
+          () => document.documentElement.classList.remove("booting"),
+          6000,
+        );
+      }
+    </script>
+    <script src="scripts/opening.js" defer></script>
+    <script src="scripts/main.js" defer></script>
+    <link rel="stylesheet" href="styles/showcase.css?v=universe2">
+    <link rel="stylesheet" href="styles/gaia.css?v=warm-2">
+    <link rel="stylesheet" href="styles/gaia-workbench.css?v=warm-2">
+    <script src="scripts/gaia-workbench.js?v=warm-2" defer></script>
+    <link rel="stylesheet" href="styles/gaia-finale.css?v=warm-2">
+    <script src="scripts/gaia-finale.js?v=warm-2" defer></script>
+    <script src="scripts/gaia.js?v=warm-2" defer></script>
+    <link rel="stylesheet" href="styles/island.css">
+    <script src="scripts/island.js" defer></script>
+    <script src="scripts/showcase.js?v=universe2" defer></script>
+  <link rel="stylesheet" href="styles/research.css">
+    <script src="scripts/research.js" defer></script>
+    <link rel="stylesheet" href="styles/closing.css">
+    <script src="scripts/closing.js" defer></script>
+  </head>
+  <body>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <symbol id="arrow" viewBox="0 0 24 24">
+        <path
+          d="M12 2v19m-8-8 8 8 8-8"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.7"
+        />
+      </symbol>
+      <symbol
+        id="globe"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+      >
+        <circle cx="12" cy="12" r="10" />
+        <ellipse cx="12" cy="12" rx="4.5" ry="10" />
+        <path d="M2 12h20" />
+      </symbol>
+    </svg>
+    <div class="boot" hidden>
+      <div class="boot__curtain"></div>
+      <div class="boot__frame"></div>
+      <div class="boot__center" aria-hidden="true">
+        <svg viewBox="0 0 56 40">
+          <defs>
+            <clipPath id="v-silhouette">
+              <path d="M0 2h13l11 23L39 2h15L28 39h-9zM17 2h16l-9 14z" />
+            </clipPath>
+          </defs>
+          <g clip-path="url(#v-silhouette)" fill="currentColor">
+            <rect width="9.15" height="40" />
+            <rect x="9" width="9.15" height="40" />
+            <rect x="18" width="9.15" height="40" />
+            <rect x="27" width="9.15" height="40" />
+            <rect x="36" width="9.15" height="40" />
+            <rect x="45" width="9.15" height="40" />
+          </g>
+        </svg>
+      </div>
+      <button class="boot__skip" type="button" aria-label="跳过开场" data-en-aria-label="Skip intro">SKIP <span>↗</span></button>
+    </div>
+    <main><div class="first-act" id="home">
+      <div class="opening">
+        <section class="hero" aria-labelledby="name">
+          <div class="hero__stage">
+            <div class="hero__scene" aria-hidden="true">
+              <img
+                class="room"
+                src="assets/studio-dusk.webp"
+                width="1448"
+                height="1086"
+                fetchpriority="high"
+                alt=""
+              />
+              <!-- The hardware is part of the photo plate. Only replace the three display surfaces. -->
+              <svg viewBox="0 0 1448 1086">
+                <defs>
+                  <linearGradient id="screen-glass" x1="0" y1="0" x2="1" y2="0.75">
+                    <stop stop-color="#191c21" />
+                    <stop offset="0.55" stop-color="#0f1013" />
+                    <stop offset="1" stop-color="#121111" />
+                  </linearGradient>
+                  <g id="window-controls">
+                    <rect width="352" height="15" fill="#292a2c" />
+                    <circle cx="10" cy="7.5" r="2" fill="#ce7972" />
+                    <circle cx="17" cy="7.5" r="2" fill="#deb971" />
+                    <circle cx="24" cy="7.5" r="2" fill="#83ad88" />
+                  </g>
+                </defs>
+                <rect x="595" y="267" width="596" height="336.125" fill="#090807" />
+                <image
+                  opacity="0.91" href="assets/mountain-mist.webp"
+                  x="596"
+                  y="268"
+                  width="594"
+                  height="334.125"
+                  preserveAspectRatio="xMidYMid slice"
+                />
+                <g transform="translate(215 392)">
+                  <rect width="352" height="201" fill="url(#screen-glass)" />
+                  <use href="#window-controls" />
+                  <text font-family="monospace" font-size="8.6">
+                    <tspan x="9" y="29" fill="#727783">1</tspan>
+                    <tspan x="31" fill="#b8c8db">const workspace = {</tspan>
+                    <tspan x="9" y="39.5" fill="#727783">2</tspan>
+                    <tspan x="41" fill="#e4c7a9">owner: "李东晓",</tspan>
+                    <tspan x="9" y="50" fill="#727783">3</tspan>
+                    <tspan x="41" fill="#e4c7a9">location: "Xiamen",</tspan>
+                    <tspan x="9" y="60.5" fill="#727783">4</tspan>
+                    <tspan x="41" fill="#b8c8db">
+                      devices: ["Studio", "MacBook"]
+                    </tspan>
+                    <tspan x="9" y="71" fill="#727783">5</tspan>
+                    <tspan x="31" fill="#e4c7a9">};</tspan>
+                    <tspan x="9" y="81.5" fill="#727783">6</tspan>
+                    <tspan x="31" fill="#e4c7a9"></tspan>
+                    <tspan x="9" y="92" fill="#727783">7</tspan>
+                    <tspan x="31" fill="#b8c8db">
+                      async function run(task) {
+                    </tspan>
+                    <tspan x="9" y="102.5" fill="#727783">8</tspan>
+                    <tspan x="41" fill="#e4c7a9">
+                      const model = await select(task);
+                    </tspan>
+                    <tspan x="9" y="113" fill="#727783">9</tspan>
+                    <tspan x="41" fill="#e4c7a9">
+                      const reply = await model.stream(task);
+                    </tspan>
+                    <tspan x="9" y="123.5" fill="#727783">10</tspan>
+                    <tspan x="41" fill="#b8c8db">
+                      for await (const token of reply) {
+                    </tspan>
+                    <tspan x="9" y="134" fill="#727783">11</tspan>
+                    <tspan x="51" fill="#e4c7a9">render(token);</tspan>
+                    <tspan x="9" y="144.5" fill="#727783">12</tspan>
+                    <tspan x="41" fill="#e4c7a9">}</tspan>
+                    <tspan x="9" y="155" fill="#727783">13</tspan>
+                    <tspan x="31" fill="#b8c8db">}</tspan>
+                    <tspan x="9" y="165.5" fill="#727783">14</tspan>
+                    <tspan x="31" fill="#e4c7a9"></tspan>
+                    <tspan x="9" y="176" fill="#727783">15</tspan>
+                    <tspan x="31" fill="#e4c7a9">// Local inference</tspan>
+                    <tspan x="9" y="186.5" fill="#727783">16</tspan>
+                    <tspan x="31" fill="#b8c8db">
+                      await run("Hello, world!");
+                    </tspan>
+                  </text>
+                </g>
+                <g transform="translate(103 621) scale(0.95454545 1.06060606)">
+                  <rect width="352" height="198" rx="3" fill="url(#screen-glass)" />
+                  <use href="#window-controls" />
+                  <text font-family="monospace" font-size="10" fill="#d5d3cb">
+                    <tspan x="16" y="35">vincent@studio ~ % swift build</tspan>
+                    <tspan x="16" y="48">Building for production...</tspan>
+                    <tspan x="16" y="61">[1/3] Compiling Workspace</tspan>
+                    <tspan x="16" y="74">[2/3] Linking Workspace</tspan>
+                    <tspan x="16" y="87">[3/3] Signing Workspace</tspan>
+                    <tspan x="16" y="100">Build complete.</tspan>
+                    <tspan x="16" y="113"></tspan>
+                    <tspan x="16" y="126">vincent@studio ~ % ./Workspace</tspan>
+                    <tspan x="16" y="139">✓ Local model connected</tspan>
+                    <tspan x="16" y="152">✓ Listening on localhost</tspan>
+                  </text>
+                  <rect x="16" y="169" width="7" height="11" fill="#d5d3cb" />
+                </g>
+                <rect x="249" y="620" width="44" height="8" rx="3" fill="#08090a" />
+              </svg>
+            </div>
+            <div class="hero__lights"></div>
+            <canvas aria-hidden="true"></canvas>
+            <a
+              class="pin"
+              href="#setup"
+              data-index="0"
+              style="--x: 36%; --y: 64%"
+              aria-label="Mac Studio"
+              ><span>Mac Studio</span></a
+            >
+            <a
+              class="pin"
+              href="#setup"
+              data-index="1"
+              style="--x: 19%; --y: 67%"
+              aria-label="MacBook Pro"
+              ><span>MacBook Pro</span></a
+            >
+            <a
+              class="pin"
+              href="#setup"
+              data-index="2"
+              style="--x: 61.7%; --y: 40%"
+              aria-label="5K + 4K"
+              ><span>5K + 4K</span></a
+            >
+          </div>
+          <header>
+            <a
+              href="#home"
+              class="mark"
+              aria-label="李东晓 · 重播开场" data-en-aria-label="Li Dongxiao · Replay intro"
+              title="重播开场" data-en-title="Replay intro"
+              ><img src="assets/v.svg" alt=""
+            /></a>
+            <nav aria-label="主导航" data-en-aria-label="Menu">
+              <a href="#home" aria-current="page">Home <small>首页</small></a>
+              <a href="#setup">Setup <small>工作台</small></a>
+              <a href="#work">Work <small>作品</small></a>
+              <a href="#contact">Contact <small>联系</small></a>
+              <button class="language" type="button">
+                <svg><use href="#globe" /></svg><span>EN</span>
+              </button>
+            </nav>
+          </header>
+          <div class="intro">
+            <p class="eyebrow"><i class="slashes"></i>HELLO, I'M <span class="eyebrow-cn" data-en="/ LI DONGXIAO">/ 李东晓</span></p>
+            <h1 id="name" aria-label="李东晓 Vincent">VINCENT<span>.</span></h1>
+            <p class="role">
+              AI Product Engineer<span aria-hidden="true"></span>
+            </p>
+            <p
+              class="quip"
+              data-en="I like tinkering with computers and letting them tinker on their own."
+            >
+              我喜欢折腾电脑，也喜欢让电脑自己折腾。
+            </p>
+          </div>
+          <div class="hero__foot">
+            <a href="#setup" class="explore" aria-label="向下滚动探索" data-en-aria-label="Scroll to explore"
+              ><span class="circle"
+                ><svg><use href="#arrow" /></svg></span
+              >Scroll to explore</a
+            >
+            <div class="location">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+              >
+                <circle cx="12" cy="12" r="8" />
+                <path d="M12 0v7m0 10v7M0 12h7m10 0h7" />
+                <circle cx="12" cy="12" r="1.5" fill="currentColor" /></svg
+              >Xiamen, CN <time></time>
+            </div>
+          </div>
+        </section>
+      </div>
+      <div class="passage"><div class="dock"><div class="camera"><section class="setup" id="setup" aria-labelledby="setup-title">
+        <div class="setup__bar">
+          <div><i class="slashes"></i>02 / WORKSPACE</div>
+          <button class="language" type="button">
+            <svg><use href="#globe" /></svg><span>EN</span>
+          </button>
+        </div>
+        <div class="setup__content">
+          <div class="setup__title">
+            <h2 id="setup-title">MY SETUP.</h2>
+            <p
+              data-en="I'm Li Dongxiao, a final-year computer science student at Xiamen University Tan Kah Kee College and former Head of External Relations at the Admissions Promotion Center. I build web apps and native apps in Swift; this desk doubles as my AI lab."
+            >
+              我是李东晓，厦门大学嘉庚学院计算机专业大四在读，曾任校招生办招生宣传中心外联部部长。我写 Web，也用 Swift 做原生应用，这张桌子兼任我的 AI 实验室。
+            </p>
+          </div>
+          <figure>
+            <img src="assets/elevation.svg" alt="李东晓的工作台正视图" data-en-alt="Front view of Li Dongxiao’s workstation" />
+            <button
+              class="point"
+              data-index="0"
+              aria-label="Mac Studio"
+              style="--x: 36%; --y: 62.5%"
+            >
+              01
+            </button>
+            <button
+              class="point"
+              data-index="1"
+              aria-label="MacBook Pro"
+              style="--x: 19%; --y: 65%"
+            >
+              02
+            </button>
+            <button
+              class="point"
+              data-index="2"
+              aria-label="5K + 4K"
+              style="--x: 61%; --y: 34%"
+            >
+              03
+            </button>
+          </figure>
+          <div class="devices">
+            <article>
+              <h3>
+                <button
+                  data-index="0"
+                  aria-expanded="true"
+                  aria-controls="studio"
+                >
+                  <span>01</span>Mac Studio<i></i>
+                </button>
+              </h3>
+              <div id="studio">
+                <p
+                  data-en="The M4 Max and 128 GB of unified memory let me run models locally with oMLX. I'm building GAIA, a personal assistant that brings local models and cloud APIs together."
+                >
+                  M4 Max 配上 128GB 统一内存，我用 oMLX
+                  在本地跑模型。正在做的个人助手 GAIA，会把本地模型和云端 API
+                  接到一起。
+                </p>
+              </div>
+            </article>
+            <article>
+              <h3>
+                <button
+                  data-index="1"
+                  aria-expanded="false"
+                  aria-controls="macbook"
+                >
+                  <span>02</span>MacBook Pro<i></i>
+                </button>
+              </h3>
+              <div id="macbook">
+                <p
+                  data-en="I code on a 16-inch MacBook Pro with an M2 Pro chip. At my desk, a 40 Gbps Thunderbolt bridge links it to my Mac Studio. I tweak the UI on one while the other runs the model."
+                >
+                  出门带着 16 英寸 MacBook Pro（M2 Pro）写代码。回到桌前，通过 40 Gbps 雷电网桥直连 Mac Studio，一台调界面，另一台跑模型。
+                </p>
+              </div>
+            </article>
+            <article>
+              <h3>
+                <button
+                  data-index="2"
+                  aria-expanded="false"
+                  aria-controls="displays"
+                >
+                  <span>03</span>5K + 4K<i></i>
+                </button>
+              </h3>
+              <div id="displays">
+                <p
+                  data-en="I check the UI on the 27-inch 5K display and keep code and logs on the 16-inch 4K screen. I mounted my keyboard and trackpad on one base so I can move them together."
+                >
+                  27 英寸 5K 主屏看界面，16 英寸 4K
+                  副屏放代码和日志。键盘和触控板被我装进了同一个底座，挪一次就够了。
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+        <div class="setup__foot">
+          <span data-en="Open to AI product engineering and full-stack roles in Xiamen"
+            >求职中 · AI 产品工程师 / 全栈开发 · 厦门</span
+          ><a href="#reel">SHOWREEL ↓</a>
+        </div>
+      </section>
+        </div>
+        <section class="film" aria-label="作品短片" data-en-aria-label="Showreel">
+          <div class="film__copy">
+            <div class="strip"><span>03 / SHOWREEL</span><span>00:19 &nbsp; / &nbsp; <span data-en="CONCEPT CUT">概念预演</span></span></div>
+            <div class="film__body">
+              <h2>ENOUGH<br>TALK<span>.</span></h2>
+              <button type="button" id="watch" aria-label="播放作品短片" data-en-aria-label="Play showreel"><svg viewBox="0 0 40 40"><path d="M9 3L37 20 9 37Z" fill="currentColor"/></svg></button>
+            </div>
+            <div class="strip"><span data-en="Let me show you.">说了这么多，给你看看。</span><a href="#work">SELECTED WORKS ↓</a></div>
+          </div>
+        </section>
+      </div><div id="reel"></div></div></div>
+      <div class="ribbon" aria-hidden="true">
+        <div class="ribbon__line">HUMAN TASTE ✳ AI SPEED ✳&nbsp;</div>
+        <div class="ribbon__line" data-en="THINK ✳ BUILD ✳ REFINE ✳&nbsp;">想清楚 ✳ 做出来 ✳ 再改好 ✳&nbsp;</div>
+      </div>
+      <section class="works" id="work" aria-label="精选作品" data-en-aria-label="Selected works">
+        <div class="theater">
+          <div class="stage">
+            <div class="typewall" aria-hidden="true"></div>
+            <div class="floats"></div>
+          </div>
+          <div class="strip"><span>04 / SELECTED WORKS</span><a href="#catalog" data-en="INDEX ↓">作品目录 ↓</a></div>
+          <div class="strip">
+            <div class="controls">
+              <button aria-label="上一个作品" data-en-aria-label="Previous" type="button">←</button>
+              <span class="position"></span>
+              <button aria-label="下一个作品" data-en-aria-label="Next" type="button">→</button>
+            </div>
+            <span data-en="Scroll to browse · Click to preview">滚动浏览 · 点击预览</span>
+          </div>
+        </div>
+      </section>
+      <section id="catalog" aria-labelledby="list-title">
+        <div class="strip"><h2 id="list-title">INDEX.</h2><a class="creative-jump" href="#creative" data-en="Creative series ↓">创意系列 ↓</a><span class="index-count"></span></div>
+        <div class="rows">
+          <div class="strip" id="creative">
+            <span><i class="slashes" aria-hidden="true"></i> CREATIVE UNIVERSE</span>
+            <span data-en="Click to preview · Click again to enter">点击预览 · 再次点击进入</span>
+          </div>
+        </div>
+        <div class="strip"><a href="#research">05 / RESEARCH ↓</a><a href="#home">BACK TO TOP ↑</a></div>
+      </section>
+      <div class="signal" id="research">
+        <div class="strip"><span>05 / THE GLITCH</span><a href="#replay" data-en="EVENT REPLAY ↓">事件回放 ↓</a></div>
+        <div class="signal__text">
+          <h2>WHAT IF AI<br>REMEMBERS <em>A LIE?</em></h2>
+          <p data-en="If your travel assistant gets the hours wrong, who ends up outside a closed museum?">如果旅行助手记错了，谁会白跑一趟？</p>
+        </div>
+        <div class="signal__line" aria-hidden="true"></div>
+      </div>
+      <section class="incident" id="glitch" aria-labelledby="memory">
+        <div class="poster">
+          <div class="poster__frame"></div>
+          <div class="strip"><span><b>✳</b> 05 / RESEARCH</span><span>RAG &nbsp; / &nbsp; <span data-en="MULTI-AGENT TRUST">多智能体信任</span></span></div>
+          <div class="poster__center">
+            <h2 id="memory" aria-label="Memory is not truth.">MEMORY<br>IS NOT<br>TRUTH<span>.</span></h2>
+            <div class="knot" aria-hidden="true">
+              <canvas></canvas>
+              <div class="sight"></div>
+              <div class="sweep"></div>
+            </div>
+          </div>
+          <div class="strip"><span data-en="Memory can be wrong.">记忆，不一定可信。</span><a href="#replay" data-en="START SIMULATION ↓">进入推演 ↓</a></div>
+        </div>
+        <div class="replay" id="replay">
+          <div class="console">
+            <div class="strip"><span data-en="TRAVEL ASSISTANT DEMO">模拟事件 / 文旅助手</span><a href="#contribution" data-en="MY CONTRIBUTION ↓">我的贡献 ↓</a></div>
+            <div class="event">
+              <div class="event__copy">
+                <div class="event__count"><strong>01</strong><span>/ 05</span></div>
+                <div aria-live="polite" aria-atomic="true">
+                  <h3></h3><p></p>
+                </div>
+              </div>
+              <div class="network">
+                <svg viewBox="0 0 600 390" role="img" aria-label="文旅助手模拟事件" data-en-aria-label="Simulated travel assistant event">
+                  <defs>
+                    <pattern id="matrix" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="1.3" fill="currentColor" opacity=".32"/></pattern>
+                    <pattern id="barrier" width="9" height="9" patternTransform="rotate(45)" patternUnits="userSpaceOnUse"><rect width="3" height="9" fill="currentColor"/></pattern>
+                  </defs>
+                  <rect width="600" height="390" fill="url(#matrix)"/>
+                  <g fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M0 18V1H18 M582 1H599V18 M599 372V389H582 M18 389H1V372"/>
+                    <path class="route" d="M140 94H204L277 167"/>
+                    <path class="route" d="M140 296H204L277 223"/>
+                    <path class="route" d="M350 195H466"/>
+                    <path class="route" d="M300 245V328H500V229"/>
+                  </g>
+                  <g class="unit" transform="translate(100 94)">
+                    <rect x="-40" y="-36" width="80" height="72" rx="6"/>
+                    <path d="M-20 -12H20 M-20 0H20 M-20 12H5"/>
+                    <text y="65" data-en="MUSEUM NOTICE">场馆公告</text>
+                  </g>
+                  <g class="unit" transform="translate(100 296)">
+                    <rect x="-40" y="-36" width="80" height="72" rx="6"/>
+                    <path d="M-20 -12H20 M-20 0H20 M-20 12H5"/>
+                    <text y="65" data-en="UNVERIFIED ENTRY">待核记录</text>
+                  </g>
+                  <g class="unit" transform="translate(300 195)">
+                    <circle r="60" class="orbit" stroke-dasharray="3 6"/>
+                    <circle r="48"/>
+                    <path d="M-18 -14V14C-18 26 18 26 18 14V-14 M-18 0C-18 12 18 12 18 0"/>
+                    <ellipse rx="18" ry="9" cy="-14"/>
+                    <text y="-77" data-en="RAG KNOWLEDGE BASE">RAG 知识库</text>
+                  </g>
+                  <g class="unit" transform="translate(500 195)">
+                    <rect x="-36" y="-36" width="72" height="72" rx="36"/>
+                    <path d="M-18 -1L-4 12L18 -13"/>
+                    <text y="66" data-en="ITINERARY">行程规划</text>
+                  </g>
+                  <g class="wall"><rect x="180" y="257" height="70" width="21" fill="url(#barrier)"/></g>
+                </svg>
+                <div class="readout"><span></span><i></i><span></span></div>
+              </div>
+            </div>
+            <div class="steps" role="group" aria-label="推演阶段" data-en-aria-label="Replay steps"></div>
+          </div>
+        </div>
+      </section>
+      <section class="credit" id="contribution" aria-labelledby="role-heading">
+        <div class="strip"><span>05 / <span data-en="UNDERGRADUATE INNOVATION PROJECT">大学生创新训练项目</span></span><span data-en="● IN PROGRESS">● 进行中</span></div>
+        <div class="credit__body">
+          <h2 id="role-heading">MY <br>PART<span>.</span></h2>
+          <div class="credit__info">
+            <h3 data-en="Yuzhi Coordination">屿智协同</h3>
+            <p data-en="A platform for managing dynamic trust and resilience in multi-agent tourism workflows.">面向文旅任务链路的多智能体动态信任与韧性治理平台</p>
+            <p data-en="As a member of the team, I built the attack and defense simulation module. I implemented the logic to simulate poisoning a RAG knowledge base and connected all five stages in a single workflow, from attack and detection to response, recovery and audit.">作为项目组成员，我负责攻防闭环推演模块开发。我完成了 RAG 知识库污染的模拟注入逻辑，打通了攻击、识别、处置、恢复和审计五个阶段。</p>
+            <small data-en="The museum example illustrates the workflow. It uses fictional data.">上方展馆案例为流程示意，不代表项目实验结果。</small>
+          </div>
+        </div>
+        <div class="strip"><span>2026.09 — 2027.08</span><a href="#build">HOW I BUILD ↓</a></div>
+      </section>
+      <section id="build" class="build" aria-labelledby="build-heading">
+        <div class="strip"><span>06 / <span data-en="PROCESS">工作方法</span></span><button class="language" type="button"><svg><use href="#globe"/></svg><span>EN</span></button></div>
+        <div class="build__body">
+          <div class="build__copy">
+            <h2 id="build-heading">HOW I <br>BUILD.</h2>
+            <div class="methods">
+              <button type="button"><span>01</span>THINK.<i data-en="Define">想清楚</i></button>
+              <p data-en="I start with a small frustration. Why should I have to interrupt my work just to check the load on my Mac?">先找一个具体的麻烦。比如，我只是想看看 Mac 的负载，为什么要打断手头的工作？</p>
+              <button type="button"><span>02</span>BUILD.<i data-en="Prototype">做出来</i></button>
+              <p data-en="In FloatingIsland, I used SwiftUI and NSPanel to put a Metal HUD at the top of the screen. I can expand it when I need it.">在 FloatingIsland 里，我用 SwiftUI 和 NSPanel 把 Metal HUD 放到屏幕顶部，需要时再展开。</p>
+              <button type="button"><span>03</span>REFINE.<i data-en="Iterate">再改好</i></button>
+              <p data-en="Then I fine-tune how the panel closes. It shrinks into a droplet, and I adjust the speed until the motion no longer distracts me.">我还会反复试它怎么消失。让面板像水滴一样收拢，再调到它刚好不打扰人的速度。</p>
+            </div>
+          </div>
+          <div class="bench">
+            <div class="bench__head"><span data-en="DRAG OR TAP">拖动或点选工具</span><button type="button" class="reset" data-en="↺ RESET">↺ 复位</button></div>
+            <div class="playfield" role="group" aria-label="工具箱" data-en-aria-label="Toolbox"></div>
+            <div class="tool-caption" aria-live="polite"><strong></strong><span></span></div>
+          </div>
+        </div>
+        <div class="strip"><span data-en="LI DONGXIAO / XIAMEN">李东晓 / XIAMEN</span><a href="#after" data-en="AFTER HOURS ↓">工作之外 ↓</a></div>
+      </section>
+      <section id="after" class="after" aria-labelledby="after-heading">
+        <div class="night play">
+          <div class="strip night__bar">
+            <span>07 / <span data-en="AFTER HOURS">工作之外</span></span>
+            <a href="#contact">LET’S TALK ↓</a>
+          </div>
+          <div class="play__body">
+            <div class="play__copy">
+              <h2 id="after-heading">AFTER <br>HOURS<span>.</span></h2>
+              <h3 class="scene-title"><span>01</span> PLAY.</h3>
+              <p data-en="In Zelda, I always take the long way to rescue the princess. There’s a mountain I want to climb. By the time I get to the top, I might as well stay for the sunset.">玩《塞尔达》，我总在去救公主的路上绕远。想爬上那座山看看。到了山顶，又舍不得错过日落。</p>
+              <p data-en="I’m still that kid who dreamed of a world of swords and magic.">原来，那个向往剑与魔法的男孩还在。</p>
+              <p data-en="Why did I name my AI assistant GAIA? I just really love Horizon.">至于我的 AI 助手为什么叫 GAIA？很简单，我太喜欢《地平线》了。</p>
+            </div>
+            <div class="cinema">
+              <button type="button" id="television" aria-haspopup="dialog" aria-controls="landscape" aria-label="放大《地平线 西之绝境》游戏画面" data-en-aria-label="Enlarge the Horizon Forbidden West screenshot">
+                <img class="cinema__room" src="assets/play.webp" width="1536" height="1024" loading="lazy" alt="">
+                <img class="cinema__screen" src="assets/tv.webp" width="1440" height="810" loading="lazy" alt="">
+                <span class="viewfinder" aria-hidden="true">＋</span>
+              </button>
+              <div class="strip"><span>PS5 &nbsp; / &nbsp; 75″ TV</span><button type="button" class="zoom-game" data-en="VIEW SCREEN ↗">放大游戏画面 ↗</button></div>
+            </div>
+          </div>
+          <div class="strip sequence"><span><b>01</b> / 02</span><i></i><a href="#train">TRAIN ↓</a></div>
+        </div>
+        <div class="night gym" id="train">
+          <img loading="lazy" width="1536" height="1024" alt="" class="gym__photo" src="assets/train.webp">
+          <div class="strip night__bar"><a href="#after">↑ PLAY</a><span>07 / AFTER HOURS</span></div>
+          <div class="gym__body">
+            <h3 class="scene-title"><span>02</span> TRAIN.</h3>
+            <div class="lift" aria-label="90 公斤乘 8 次" data-en-aria-label="90 kilograms for 8 reps" role="img">90 <span>KG</span> <i>×</i> 8</div>
+            <p data-en="A year into lifting, I can bench my body weight for eight clean reps per set.">健身一年，现在能用自己的体重做卧推。每组 8 次，每一下都做标准。</p>
+          </div>
+          <div class="training-log">
+            <div class="strip"><span data-en="BENCH PRESS">杠铃卧推</span><button class="load-again" type="button" data-en="↻ REPLAY">↻ 重播组装</button></div>
+            <svg class="barbell" viewBox="0 0 1200 164" fill="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="steel" x2="0" y2="1">
+                  <stop stop-color="#7a7a77"/><stop offset=".16" stop-color="#f4f2ee"/><stop offset=".46" stop-color="#aaa9a7"/><stop offset=".53" stop-color="#41413f"/><stop offset=".8" stop-color="#1c1c1c"/><stop offset="1" stop-color="#989894"/>
+                </linearGradient>
+                <linearGradient id="rim" x2="0" y2="1">
+                  <stop stop-color="#dededb"/><stop offset=".045" stop-color="#595958"/><stop offset=".33" stop-color="#282827"/><stop offset=".72" stop-color="#090908"/><stop offset="1" stop-color="#484847"/>
+                </linearGradient>
+                <pattern id="knurl" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M0 0L5 5M0 5L5 0" stroke="#151515" opacity=".65" stroke-width=".8"/></pattern>
+                <g id="sleeve"><rect x="6" y="68" width="201" height="28" rx="4" fill="url(#steel)"/><rect x="199" y="60" width="11" height="44" rx="2" fill="url(#steel)"/><path d="M23 69v26m166-26v26" stroke="#171717" stroke-width="3"/></g>
+                <g id="disc">
+                  <rect width="50" height="158" rx="8" y="3" fill="url(#rim)" stroke="#dfdfdf" stroke-width="1.25"/>
+                  <rect x="5" y="6" width="40" height="152" rx="5" stroke="#000"/><path d="M42 9v146" stroke="#ddd" opacity=".32"/>
+                  <path d="M8 27H40M8 136H40" stroke="#ffea00" stroke-width="4"/>
+                </g>
+                <g id="pair">
+                  <g class="plate plate--inner"><use href="#disc"/><text x="25" y="91">20</text></g>
+                  <g class="plate plate--outer"><use href="#disc" transform="translate(0 9) scale(.88 .89)"/><text x="22" y="91">15</text></g>
+                </g>
+              </defs>
+              <rect x="200" y="74" width="800" height="16" fill="url(#steel)"/>
+              <path d="M262 82H489M529 82H671M711 82H938" stroke="url(#knurl)" stroke-width="16"/>
+              <use href="#sleeve"/><use href="#sleeve" transform="translate(1200) scale(-1 1)"/>
+              <use href="#pair" class="weights weights--left"/>
+              <use href="#pair" class="weights weights--right"/>
+            </svg>
+            <div class="strip sequence"><span>02 / <b>02</b></span><i></i><a href="#contact">LET’S TALK ↓</a></div>
+          </div>
+        </div>
+      </section>
+      <section id="contact" class="talk" aria-labelledby="talk-heading">
+        <div class="strip talk__bar">
+          <span>08 / LET’S TALK</span>
+          <button class="language" type="button"><svg><use href="#globe"/></svg><span>EN</span></button>
+        </div>
+        <div class="talk__body">
+          <div class="pitch">
+            <h2 id="talk-heading">BASED IN XIAMEN.<br>STILL LEARNING.</h2>
+            <svg class="pitch__arrow" aria-hidden="true" viewBox="0 0 100 100"><path d="M90 10 14 86M14 14v72h72" stroke="currentColor" stroke-width="15" fill="none"/></svg>
+          </div>
+          <div class="talk__note">
+            <p data-en="If you tell me something feels awkward to use, I’d like to sit beside you and see where you pause. Once I understand what’s getting in the way, I’ll build a new version with AI and ask you to try it.">如果你说「这儿用着有点别扭」，我想先坐到你旁边，看你用一遍。等我弄清楚你卡在哪儿，就和 AI 一起写个新版本，再请你试试。</p>
+            <p data-en="I’m Li Dongxiao. I’m looking for an AI product engineering role on a small team in Xiamen.">我是李东晓，想在厦门加入一个小团队，做 AI 产品工程师。</p>
+          </div>
+          <div class="mail">
+            <a href="mailto:1678234603@qq.com" class="mail__link">1678234603@qq.com</a>
+            <button type="button" class="copy-mail" data-copy="1678234603@qq.com">
+              <svg viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="2" fill="none"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M4 16H3V3H16V4"/></svg>
+              <span data-en="COPY EMAIL">复制邮箱</span>
+            </button>
+          </div>
+          <div class="channels">
+            <button type="button" data-channel="wechat" aria-haspopup="dialog"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#qr-symbol"/></svg><span data-en="WeChat">微信</span> ↗</button>
+            <button type="button" data-channel="xhs" aria-haspopup="dialog"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#qr-symbol"/></svg><span data-en="Xiaohongshu">小红书</span> ↗</button>
+            <a class="resume-link" href="resume.html"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 2h11l5 5v15H4ZM14 2v6h6M8 12h8m-8 5h6"/></svg><span data-en="Résumé">简历</span> ↗</a>
+            <a class="git-icon" href="https://github.com/LdxLmx" target="_blank" rel="noopener noreferrer" aria-label="GitHub · LdxLmx">
+              <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 .6a11.7 11.7 0 0 0-3.7 22.8c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.5-1.4-1.3-1.7-1.3-1.7-1-.8.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.7.4-1.2.7-1.5-2.6-.3-5.4-1.3-5.4-5.9 0-1.3.5-2.4 1.3-3.2-.1-.3-.6-1.5.1-3.2 0 0 1-.3 3.3 1.2a11 11 0 0 1 5.9 0c2.3-1.5 3.3-1.2 3.3-1.2.7 1.7.2 2.9.1 3.2.8.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.4 5.9.4.4.8 1.1.8 2.2v3.1c0 .3.2.7.8.6A11.7 11.7 0 0 0 12 .6Z"/></svg>
+              <span>GitHub</span> ↗
+            </a>
+          </div>
+        </div>
+        <footer class="strip talk__end">
+          <span data-en="LI DONGXIAO / XIAMEN, CN">李东晓 / XIAMEN, CN</span>
+          <a class="restart" href="#home"><span data-en="BACK TO START ↑">回到开场 ↑</span><img src="assets/v.svg" alt="V"></a>
+        </footer>
+      </section>
+      </main>
+      <div class="hover-film" aria-hidden="true"><video muted loop playsinline></video></div>
+      <dialog id="gaia" aria-label="GAIA 个人 AI 系统" data-en-aria-label="GAIA personal AI system">
+        <div class="ga-bar">
+          <button type="button" class="ga-back" autofocus>← Work</button>
+          <span data-en="In Development · Concept Prototype">开发中 · 概念原型</span>
+          <button type="button" class="language" aria-label="切换到英文" data-en-aria-label="Switch to Chinese"><span>EN</span></button>
+        </div>
+        <nav class="ga-nav" aria-label="GAIA 章节导航" data-en-aria-label="GAIA chapters"></nav>
+        <div class="ga-pages" tabindex="-1">
+          <div class="ga-track">
+          <div class="ga-stage">
+          <div class="ga-sky" aria-hidden="true"></div>
+          <canvas class="ga-dust" aria-hidden="true"></canvas>
+          <section class="ga-page ga-map" aria-labelledby="ga-title">
+            <div class="ga-title" id="ga-title" role="heading" aria-level="2"><b>GAIA</b><span data-en="Personal AI hub">个人 AI 系统中枢</span></div>
+            <div class="ga-chart">
+              <svg class="ga-links" aria-hidden="true">
+                <defs>
+                  <!-- Two ink separations use the original engraving and paper grain. -->
+                  <filter id="ga-paper" color-interpolation-filters="sRGB">
+                    <feColorMatrix type="matrix" values="-.54 -.10 0 0 1.037  -.72 -.16 0 0 1.012  -.73 -.16 0 0 .925  0 0 0 1 0"/>
+                  </filter>
+                  <filter id="ga-copper" color-interpolation-filters="sRGB">
+                    <feColorMatrix type="matrix" values=".76 .08 0 0 .71   1.10 .34 0 0 .129  1.02 .33 0 0 -.066  0 0 0 1 0"/>
+                  </filter>
+                  <filter id="ga-depth" color-interpolation-filters="sRGB">
+                    <feColorMatrix type="matrix" values="0 0 0 0 .19 0 0 0 0 .365 0 0 0 0 .45 -1.06 -1.06 -1.06 3.18 0"/>
+                  </filter>
+                  <filter id="ga-ink" color-interpolation-filters="sRGB">
+                    <feColorMatrix type="matrix" values="0 0 0 0 .49 0 0 0 0 .225 0 0 0 0 .095 -1.06 -1.06 -1.06 3.18 0"/>
+                  </filter>
+                </defs>
+                <g class="ga-rails"></g>
+                <g class="ga-routes"></g>
+                <g class="ga-compass"></g>
+              </svg>
+              <div class="ga-pivot"></div>
+              <div class="ga-nodes"></div>
+            </div>
+            <div class="ga-bottom">
+              <div class="ga-info" role="status" aria-atomic="true">
+                <span data-en="Select a badge to explore a subsystem">选择徽章，查看子系统职责</span>
+                <span hidden></span>
+              </div>
+              <button class="ga-next" type="button">02　G05 Prism ↓</button>
+            </div>
+          </section>
+          <section class="ga-page ga-desk" aria-labelledby="ga-prism-title">
+            <div class="ga-title" id="ga-prism-title" role="heading" aria-level="2"><b>G05 Prism</b><span data-en="Floating capsule">悬浮胶囊</span></div>
+            <div class="ga-demo">
+              <button type="button" class="ga-pill" aria-pressed="false" aria-label="切换聆听演示" data-en-aria-label="Toggle listening demo" aria-describedby="ga-caption">
+                <span class="ga-mini" aria-hidden="true"></span>
+                <span class="ga-idle">GAIA</span>
+                <span class="ga-active" data-en="Listening">正在聆听</span>
+                <svg class="ga-active" viewBox="0 0 80 36" aria-hidden="true"><path d="M0 18h7q2-8 4 0t4 0q2-15 4 0t4 0q2-30 4 0t4 0q2-13 4 0t4 0q2-7 4 0t4 0q2-23 4 0t4 0q2-14 4 0t4 0q2-6 4 0t4 0h9"/></svg>
+              </button>
+              <div id="ga-caption" aria-live="polite" aria-atomic="true">
+                <span class="ga-idle" data-en="Tap the capsule to simulate a voice command">轻触胶囊，演示语音指令</span>
+                <span class="ga-active" data-en="Turn this note into an agenda for tomorrow’s meeting.">把这段笔记整理成明天的会议提纲。</span>
+              </div>
+            </div>
+            <div class="ga-document">
+              <div class="ga-file" data-en="Writing notes.txt">写作笔记.txt</div>
+              <div class="ga-text">
+                <b data-en="When do I need help writing?">写作时，什么时候需要助手？</b>
+                <p data-en="“I just want to catch a thought and come back to it after this paragraph.”">「我只想随口记下一件事，等写完这一段再处理。」</p>
+                <p data-en="Every time I switch back from chat, I have to reread the last paragraph to find my place.">每次从聊天窗口切回文稿，我都得重读上一段，才能想起刚才写到了哪里。</p>
+                <p data-en="Tomorrow I’ll try speaking instead. Will my cursor stay put? Will the captions cover my draft?">明天试试语音输入，看看光标能否留在原处，字幕会不会挡住正文。</p>
+              </div>
+            </div>
+            <div class="ga-bottom">
+              <button class="ga-prev" type="button">↑ 01　GAIA</button>
+              <button class="ga-chat-next" data-en="03　Quick Chat ↓">03　快捷对话 ↓</button>
+            </div>
+          </section>
+          <div class="wb-title ga-title" aria-hidden="true"><b>Quick Chat</b><span data-en="03　·　Prism">03　·　快捷对话</span></div>
+          <section class="wb" aria-label="GAIA 工作空间" data-en-aria-label="GAIA Workbench" inert>
+            <div class="wb-head">
+              <div class="wb-brand">GAIA<span class="wb-quick" data-en=" · Quick Chat"> · 快捷对话</span><span class="wb-full"> Workbench</span></div>
+              <button class="wb-expand wb-quick" data-en="Open in main window ↗">在主窗口展开 ↗</button>
+              <div class="wb-modes wb-full">
+                <button data-mode="knowledge" data-en="Knowledge Work">知识工作</button>
+                <button data-mode="engineering" data-en="Software Engineering">软件工程</button>
+              </div>
+              <span class="wb-sync wb-full" data-en="◉　Session synced">◉　会话已同步</span>
+            </div>
+            <div class="wb-mobile wb-full">
+              <button data-pane="projects" data-en="Projects">项目</button>
+              <button data-pane="chat" data-en="Chat">对话</button>
+              <button data-pane="context"><span class="wb-k" data-en="Artifacts">成果预览</span><span class="wb-e" data-en="Dev tools">工程面板</span></button>
+            </div>
+            <div class="wb-body">
+              <div class="wb-side wb-full wb-scroll">
+                <div class="wb-label" data-en="Projects">项目空间</div>
+                <div class="wb-projects">
+                  <button data-project="0">GAIA</button>
+                  <button data-project="1">Studio_Workspace</button>
+                  <button data-project="2" data-en="Unlinked chats">未关联对话</button>
+                </div>
+                <div class="wb-label" data-en="Current session">当前会话</div>
+                <div class="wb-session" data-en="Writing without interruption">写作时的无打扰交互</div>
+                <p class="wb-scope"></p>
+                <div class="wb-person"><i>V</i> <span data-en="Li Dongxiao">李东晓</span></div>
+              </div>
+              <div class="wb-center">
+                <div class="wb-flow wb-scroll wb-k">
+                  <div class="wb-prompt" data-en="Turn this note into an agenda for tomorrow’s meeting.">把这段笔记整理成明天的会议提纲。</div>
+                  <details class="wb-read">
+                    <summary><i>✓</i> DEMETER <span data-en="Read Writing notes.txt">读取 写作笔记.txt</span><span class="wb-duration">0.4s</span></summary>
+                    <p data-en="“I just want to catch a thought and come back to it after this paragraph.”">「我只想随口记下一件事，等写完这一段再处理。」</p>
+                  </details>
+                  <div class="wb-answer">
+                    <b data-en="Tomorrow’s agenda">明日会议提纲</b>
+                    <ol class="wb-list"></ol>
+                  </div>
+                  <div class="wb-reply" role="status"></div>
+                  <div class="wb-follow wb-full">
+                    <div class="wb-prompt" data-en="How should we test this?">怎么验证体验有没有改善？</div>
+                    <p data-en="Ask a writer to dictate a note mid-paragraph. Check the cursor position, caption clearance and time to resume typing.">请一位写作者在段落中途口述一条笔记。记录光标位置、字幕是否遮挡正文，以及恢复写作所需的时间。</p>
+                  </div>
+                </div>
+                <div class="wb-flow wb-scroll wb-e">
+                  <div class="wb-prompt" data-en="Turn the agenda into a Prism implementation task.">把提纲拆成 Prism 代码任务。</div>
+                  <p data-en="Keep focus in the editor. Move captions above the caret when space is tight.">让编辑器保留输入焦点。光标下方空间不足时，将字幕移到上方。</p>
+                  <details class="wb-tool" open>
+                    <summary><i>✓</i> HEPHAESTUS <span class="wb-tool-status"></span></summary>
+                    <div class="wb-change"><span>PrismPanel.swift</span><span class="wb-count">+3　<em>−1</em></span><button class="wb-undo"></button></div>
+                    <pre class="wb-patch"></pre>
+                  </details>
+                  <div class="wb-gate">
+                    <b>HADES　·　R2</b>
+                    <p data-en="Run the focus and caption tests in the project folder?">允许在项目目录运行焦点与字幕测试吗？</p>
+                    <code>swift test --filter PrismPanelTests</code>
+                    <div class="wb-decisions">
+                      <button data-gate="once" data-en="Allow once">允许一次</button>
+                      <button data-gate="trust" data-en="Trust this session">会话内信任</button>
+                      <button data-gate="deny" data-en="Deny">拒绝</button>
+                    </div>
+                    <div class="wb-result" role="status"></div>
+                  </div>
+                </div>
+                <div class="wb-chips wb-k">
+                  <button data-preset="actions" data-en="+ Actions">＋ 补充行动项</button>
+                  <button data-preset="language"></button>
+                  <button data-preset="code" data-en="Code tasks ↗">拆成代码任务 ↗</button>
+                </div>
+                <div class="wb-queue wb-e">
+                  <div class="wb-label" data-en="Queued messages">待处理消息</div>
+                  <div class="wb-items"></div>
+                  <div class="wb-queue-detail"></div>
+                </div>
+              </div>
+              <div class="wb-context wb-full wb-scroll">
+                <div class="wb-art wb-k">
+                  <div class="wb-label">Artifacts</div>
+                  <div class="wb-tabs"><button data-art="agenda" data-en="Agenda">会议提纲</button><button data-art="plan" data-en="Test plan">验证方案</button></div>
+                  <div class="wb-paper">
+                    <div class="wb-engraving"></div>
+                    <small>GAIA　/　PRISM</small>
+                    <b></b>
+                    <ol></ol>
+                    <div class="wb-folio">✧</div>
+                  </div>
+                </div>
+                <div class="wb-dev wb-e">
+                  <div class="wb-tabs"><button data-source="tree" data-en="Files">文件树</button><button data-source="diff">Diff</button></div>
+                  <div class="wb-source"></div>
+                  <div class="wb-tabs"><button data-monitor="terminal" data-en="Terminal">内嵌终端</button><button data-monitor="clocks">Six Clocks</button></div>
+                  <div class="wb-monitor"></div>
+                </div>
+              </div>
+            </div>
+          </section>
+          <div class="wb-end ga-bottom">
+            <button data-step="2">↑ 02　Prism</button>
+            <button data-step="4">04　Workbench ↓</button>
+          </div>
+          <div class="wb-demo" data-en="Simulated data · Microphone off">演示数据 · 未使用麦克风</div>
+          <section class="gf gf-art" inert aria-label="ARTEMIS">
+            <div class="gf-head">
+              <div><b>ARTEMIS</b><small data-en="Desktop control">桌面操作</small></div>
+              <div class="gf-apps"></div>
+            </div>
+            <div class="gf-body">
+              <div class="gf-mac">
+                <div class="gf-menu"></div>
+                <div class="gf-island"></div>
+                <div class="gf-window"></div>
+                <div class="gf-dock"></div>
+                <svg class="gf-trail" aria-hidden="true"><path pathLength="1"/></svg>
+                <div class="gf-guide"></div>
+                <div class="gf-pointer"><svg viewBox="0 0 28 34"><path d="M2 2L25 21 14 22 7 31Z" fill="#ffbd30" stroke="#592309" stroke-width="2"/></svg><span>ARTEMIS</span></div>
+                <div class="gf-privacy" hidden></div>
+              </div>
+              <div class="gf-plan">
+                <div class="gf-kicker">DESKTOP PLAN　/　<span class="gf-count"></span></div>
+                <div class="gf-command"></div>
+                <div class="gf-steps"></div>
+                <div class="gf-notice" aria-live="polite"></div>
+                <button class="gf-shield"></button>
+              </div>
+            </div>
+            <div class="gf-play"><button class="gf-toggle"></button><input type="range" min="0" max="18000" value="0" step="10" aria-label="桌面演示进度" data-en-aria-label="Desktop demo timeline"><button class="gf-replay" data-en="↻ Replay">↻ 重播</button></div>
+          </section>
+          <section class="gf gf-system" inert aria-label="系统协作" data-en-aria-label="System orchestration">
+            <div class="gf-machine">
+              <svg class="gf-orrery" viewBox="-350 -350 700 700" aria-hidden="true"></svg>
+              <div class="gf-hub"></div>
+              <div class="gf-satellites"></div>
+            </div>
+            <div class="gf-console">
+              <div class="gf-head"><div><b data-en="Orchestration">系统协作</b><small>GAIA</small></div></div>
+              <div class="gf-live">
+                <div class="gf-kicker gf-trace"></div>
+                <div class="gf-router"><button>LOCAL</button><button>HYBRID</button><button>CLOUD</button></div>
+                <div class="gf-policy"></div>
+                <div class="gf-event" aria-live="polite"></div>
+                <div class="gf-play"><button class="gf-cycle"></button><input type="range" min="0" max="18000" value="0" step="10" aria-label="系统协作进度" data-en-aria-label="System timeline"><output></output></div>
+                <div class="gf-controls"><button class="gf-stop"></button><button class="gf-finish" data-en="Closing view ↗">查看尾声 ↗</button></div>
+              </div>
+              <div class="gf-outro" hidden>
+                <p data-en="Intelligence that understands your work and respects your control.">让智能理解你的工作，也尊重你的掌控。</p>
+                <div class="gf-outro-actions">
+                  <button class="gf-again" data-en="Replay trace">回放任务</button>
+                  <button class="gf-start" data-en="Explore again ↑">重新探索 ↑</button>
+                  <button class="gf-notes-btn" type="button" aria-expanded="false" data-en="Architecture notes ↗">架构笔记 ↗</button>
+                  <button class="gf-exit" data-en="Back to Work ↗">返回 Work ↗</button>
+                </div>
+                <div class="gf-notes" hidden>
+                  <div class="gf-note">
+                    <small>01 · NSPanel</small>
+                    <strong data-en="Non-activating panel &amp; IME safety">无焦点浮窗与中文输入法兼容</strong>
+                    <p data-en=".nonactivatingPanel preserves editor focus, capturing keyboard input only on explicit click while respecting hasMarkedText() composition.">.nonactivatingPanel 不抢占正文焦点，仅点击输入时受控聚焦并尊重 hasMarkedText() 输入法组合态。</p>
+                  </div>
+                  <div class="gf-note">
+                    <small>02 · HADES</small>
+                    <strong data-en="Risk tiers &amp; hard stop">风险分级审批与急停锁死</strong>
+                    <p data-en="R2 desktop and terminal actions require inline approval. Triggering STOP locks execution until manually released.">R2 级桌面与终端操作内联拦截授权；触发 STOP 即刻锁死执行态，必须人工解除后继续。</p>
+                  </div>
+                  <div class="gf-note">
+                    <small>03 · Six Clocks</small>
+                    <strong data-en="Local-first hybrid routing">本地优先混合路由与时延拆解</strong>
+                    <p data-en="Tracks 6 latency segments end-to-end; defaults to local oMLX inference and routes to cloud only after explicit authorization.">端到端拆解 6 段时延，默认本机 oMLX 推理，仅在显式授权后切入云端协同。</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+          <div class="gf-bottom ga-bottom" inert><button></button><button></button></div>
+          <div class="ga-traveler" aria-hidden="true">
+            <div class="ga-earth"></div>
+          </div>
+          </div>
+          </div>
+        </div>
+      </dialog>
+      <dialog id="island" aria-label="FloatingIsland 灵动岛" data-en-aria-label="FloatingIsland macOS utility">
+        <div class="is-pages" tabindex="-1" autofocus>
+          <div class="is-track">
+            <div class="is-stage">
+              <div class="is-bg" aria-hidden="true"></div>
+              <div class="is-terrain" aria-hidden="true"></div>
+
+              <!-- Project navigation -->
+              <div class="is-bar">
+                <button type="button" class="is-back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m8 8-8-8 8-8" stroke="currentColor" stroke-width="1.7" fill="none"/></svg> WORK</button>
+                <div class="is-bar-right">
+                  <button type="button" class="is-lang language" aria-label="切换到英文" data-en-aria-label="Switch to Chinese"><svg aria-hidden="true"><use href="#globe"/></svg><span>EN</span></button>
+                </div>
+              </div>
+              <nav class="is-rail" aria-label="FloatingIsland 章节" data-en-aria-label="FloatingIsland chapters">
+                <button type="button" aria-current="step"><i></i><span>01 显示适配</span></button>
+                <button type="button"><i></i><span>02 桌面交互</span></button>
+                <button type="button"><i></i><span>03 水滴隐身</span></button>
+                <button type="button"><i></i><span>04 技术架构</span></button>
+              </nav>
+
+              <!-- Act 01: Monumental Hardware Title + Morphing Chassis -->
+              <div class="is-hero-title">
+                <div class="is-kicker">macOS　/　SWIFTUI + APPKIT</div>
+                <h2 aria-label="FloatingIsland">FLOATING<br><em>ISLAND.</em></h2>
+                <p data-en="Drop files, jot down notes and check your Mac’s performance. All in the notch.">把文件暂存、随手记和性能监测，<br>收进 Mac 屏幕边缘的灵动岛。</p>
+                <button class="is-start" type="button"><i>↓</i><span data-en="Try the island">体验灵动岛</span></button>
+              </div>
+              <div class="is-hw-wrap">
+                <div class="is-chassis" data-hw="mbp">
+                  <div class="is-screen">
+                    <div class="is-wall"></div>
+                    <div class="is-hw-menubar"><span>　 Finder　 <span data-en="File　 Edit　 View">文件　 编辑　 显示</span></span><span>100% <svg aria-hidden="true" viewBox="0 0 48 14" fill="currentColor"><rect x="1" y="2" width="20" height="10" rx="2" fill="none" stroke="currentColor"/><rect x="3" y="4" width="16" height="6" rx="1"/><path d="M22 5h1v4h-1z M30 4Q38 -2 46 4L38 13Z"/></svg>　19:42</span></div>
+                    <div class="is-notch" aria-hidden="true"></div>
+                    <div class="is-caliper" aria-hidden="true"><span>18 pt</span></div>
+                    <div class="is-hw-dock" aria-hidden="true">
+                      <img src="assets/gaia/mac/finder.png" alt="">
+                      <img src="assets/gaia/mac/keynote.png" alt="">
+                      <img src="assets/gaia/mac/safari.png" alt="">
+                      <img src="assets/gaia/mac/xcode.png" alt="">
+                    </div>
+                  </div>
+                </div>
+                <div class="is-hw-base" data-hw="mbp" aria-hidden="true"></div>
+              </div>
+              <div class="is-hw-ui">
+                <div class="is-config">
+                <div class="is-seg" role="group" aria-label="硬件形态" data-en-aria-label="Display hardware">
+                  <button type="button" data-hw-btn="mbp" aria-pressed="true" data-en="MacBook Pro 16&quot;">MacBook Pro 16"</button>
+                  <button type="button" data-hw-btn="display" aria-pressed="false" data-en="27&quot; 5K Display">27" 5K 显示器</button>
+                </div>
+                <div class="is-seg" role="group" aria-label="距顶预设" data-en-aria-label="Margin presets">
+                  <button type="button" data-margin-btn="14" aria-pressed="false">14pt</button>
+                  <button type="button" data-margin-btn="18" aria-pressed="true">18pt</button>
+                  <button type="button" data-margin-btn="34" aria-pressed="false">34pt</button>
+                </div>
+                <div class="is-seg" role="group" aria-label="位置" data-en-aria-label="Position">
+                  <button type="button" data-pos-btn="top" aria-pressed="true" data-en="Top">顶部</button>
+                  <button type="button" data-pos-btn="bottom" aria-pressed="false" data-en="Dock">Dock</button>
+                </div>
+              </div>
+              </div>
+
+              <!-- Act 02: Full-Bleed Living macOS Desktop -->
+              <section class="is-layer is-layer-desk" aria-label="桌面交互" data-en-aria-label="Desktop workspace" inert>
+                <small class="is-demo" data-en="INTERACTIVE DEMO　 /　 SIMULATED DATA">交互演示　/　模拟数据</small>
+                <div class="is-finder">
+                  <div class="is-win-bar">
+                    <span class="is-lights" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <span class="is-title" data-en="Workspace">工作区</span>
+                    <small data-en="Click or drag to the island">点击或拖进灵动岛</small>
+                  </div>
+                  <div class="is-finder-body">
+                    <div class="is-finder-side">
+                      <div class="is-on" data-en="Workspace">工作区</div>
+                      <div data-en="Desktop">桌面</div>
+                      <div data-en="Downloads">下载</div>
+                      <div>GAIA</div>
+                    </div>
+                    <div class="is-finder-grid">
+                      <button type="button" class="is-file" draggable="true" data-file-name="会议提纲.key" data-file-icon="assets/gaia/mac/keynote.png">
+                        <img src="assets/gaia/mac/keynote.png" alt=""><span>会议提纲.key</span>
+                      </button>
+                      <button type="button" class="is-file" draggable="true" data-file-name="PrismPanel.swift" data-file-icon="assets/gaia/mac/xcode.png">
+                        <img src="assets/gaia/mac/xcode.png" alt=""><span>PrismPanel.swift</span>
+                      </button>
+                      <button type="button" class="is-file" draggable="true" data-file-name="素材归档" data-file-icon="assets/gaia/mac/folder.png">
+                        <img src="assets/gaia/mac/folder.png" alt=""><span>素材归档</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+                <div class="is-desk-tools">
+                  <div class="is-seg" role="group" aria-label="皮肤" data-en-aria-label="Skin">
+                    <button type="button" data-skin-btn="obsidian" aria-pressed="false" data-en="Obsidian">纯黑</button>
+                    <button type="button" data-skin-btn="frosted" aria-pressed="true" data-en="Liquid Glass">液态玻璃</button>
+                    <button type="button" data-skin-btn="cyber" aria-pressed="false" data-en="Cyber">赛博青</button>
+                  </div>
+                  <div class="is-seg">
+                    <button type="button" class="is-open-settings" data-en="Control Center ↗">查看原生控制台 ↗</button>
+                  </div>
+                </div>
+                <div class="is-desk-dock" aria-hidden="true">
+                  <img src="assets/gaia/mac/finder.png" alt="">
+                  <img src="assets/gaia/mac/keynote.png" alt="">
+                  <img src="assets/gaia/mac/safari.png" alt="">
+                  <img src="assets/gaia/mac/xcode.png" alt="">
+                </div>
+              </section>
+
+              <!-- Act 03: Fullscreen Cinema + WaterSplashView 14-Droplet Physics -->
+              <section class="is-layer is-layer-cinema" aria-label="全屏水滴隐身" data-en-aria-label="Fullscreen water splash" inert>
+                <div class="is-cinema"></div>
+                <button type="button" class="is-wake-edge" data-en="↑ Tap to wake or move to the top edge">↑ 点此唤醒，或将鼠标移至屏幕顶边</button>
+                <canvas class="is-splash-canvas" aria-hidden="true"></canvas>
+                <div class="is-cinema-caption">
+                  <div class="is-kicker">03　/　FULLSCREEN</div>
+                  <h3>FADE <em>OUT.</em></h3>
+                  <p data-en="Go full screen and the island dissolves into 14 droplets. Touch the top edge to bring it back.">全屏时，灵动岛化成 14 颗水滴，让出整片画面。轻触顶边即可唤回。</p>
+                  <button type="button" class="is-cta is-splash-btn"><span data-en="Play animation">预览水滴隐身</span></button>
+                </div>
+              </section>
+
+              <!-- Living FloatingIsland Pill (optically pinned across Acts 01 -> 02 -> 03) -->
+              <div class="is-island-host">
+                <div class="is-pill" data-state="compact" data-skin="frosted">
+                  <button type="button" class="is-pill-compact">
+                    <span style="display:inline-flex;align-items:center;gap:8px"><span class="is-wave" aria-hidden="true"></span><span class="is-pill-status">Metal HUD</span></span>
+                    <span class="is-pill-time">19:42</span>
+                  </button>
+                  <div class="is-pill-expanded">
+                    <div class="is-pill-head">
+                      <button type="button" data-tab-btn="tray" aria-pressed="false" data-en="Tray">暂存</button>
+                      <button type="button" data-tab-btn="notes" aria-pressed="false" data-en="Notes">记事本</button>
+                      <button type="button" data-tab-btn="hud" aria-pressed="true">Metal HUD</button>
+                      <button type="button" class="is-pill-icon is-open-settings" title="Control Center">⚙</button>
+                    </div>
+                    <div class="is-pill-pane" data-pane="tray" hidden>
+                      <div class="is-tray-tip" data-en="Drag or click a file below to stage it here.">拖入或点击下方 Finder 文件暂存</div>
+                      <div class="is-tray-items"></div>
+                    </div>
+                    <div class="is-pill-pane" data-pane="notes" hidden>
+                      <textarea class="is-note-input" aria-label="笔记" data-en-aria-label="Note">明天在 5K 显示器上测试 18 pt 间距和全屏唤醒。</textarea>
+                      <div class="is-note-foot"><span class="is-note-count"></span><button type="button" class="is-note-clear" data-en="Clear">清空</button></div>
+                    </div>
+                    <div class="is-pill-pane" data-pane="hud">
+                      <div class="is-hud-row">
+                        <div class="is-hud-cell"><small>CPU</small><strong class="is-hud-cpu">28.4%</strong></div>
+                        <div class="is-hud-cell"><small data-en="Memory">统一内存</small><strong class="is-hud-mem">44.6 / 128G</strong></div>
+                        <div class="is-hud-cell"><small data-en="Display">显示</small><strong>120Hz</strong></div>
+                      </div>
+                      <div class="is-hud-bars" aria-hidden="true"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Act 04: Exploded 3-Layer Optical Glass Architecture -->
+              <section class="is-layer is-layer-arch" aria-label="架构分层" data-en-aria-label="Layered architecture" inert>
+                <div class="is-arch">
+                  <div class="is-stack-wrap">
+                    <div class="is-stack">
+                      <button type="button" class="is-slab is-hot" data-idx="0">
+                        <small>LAYER 01 · SWIFTUI</small>
+                        <strong>IslandView &amp; WaterSplash</strong>
+                        <span data-en="3 skins · 14 droplets · spring morph">三套皮肤 · 14 颗水滴 · 弹性形变</span>
+                      </button>
+                      <button type="button" class="is-slab" data-idx="1">
+                        <small>LAYER 02 · APPKIT</small>
+                        <strong>IslandPanel (NSPanel)</strong>
+                        <span data-en="Non-activating · fullScreenAuxiliary">无焦点悬浮 · 跨桌面常驻</span>
+                      </button>
+                      <button type="button" class="is-slab" data-idx="2">
+                        <small>LAYER 03 · DARWIN MACH</small>
+                        <strong>SystemMonitor</strong>
+                        <span data-en="CPU · Unified Memory · 120Hz · Thermal">CPU · 统一内存 · 刷新率 · 热态</span>
+                      </button>
+                    </div>
+                  </div>
+                  <div class="is-spec">
+                    <div class="is-kicker">04　/　ARCHITECTURE</div>
+                    <h3></h3>
+                    <p class="is-spec-desc"></p>
+                    <div class="is-ledger">
+                      <div><strong>520 × 290 pt</strong><small data-en="Panel canvas">悬浮窗口画布</small></div>
+                      <div><strong>18 pt</strong><small data-en="5K offset">5K 顶部间距</small></div>
+                      <div><strong>120 Hz</strong><small data-en="ProMotion aware">自适应刷新率</small></div>
+                      <div><strong>0 Deps</strong><small data-en="Pure Swift Package">零第三方依赖</small></div>
+                    </div>
+                    <div class="is-code-peek"><pre></pre></div>
+                    <div class="is-spec-actions">
+                      <button type="button" class="is-cta is-to-gaia" data-en="Open GAIA ↗">前往 GAIA ↗</button>
+                      <button type="button" class="is-open-settings" data-en="Control Center ↗">控制台实拍 ↗</button>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <!-- Real SwiftUI ControlCenter floating macOS window -->
+              <div class="is-settings-pop" role="dialog" aria-modal="true" aria-label="FloatingIsland Control Center" hidden>
+                <div class="is-settings-win">
+                  <div class="is-win-bar">
+                    <span class="is-lights" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <span class="is-title" data-en="FloatingIsland Control Center (Real SwiftUI)">FloatingIsland 控制台（真实 SwiftUI 渲染）</span>
+                    <button type="button" class="is-pop-close" aria-label="Close">×</button>
+                  </div>
+                  <img src="assets/island/real-settings.png" alt="FloatingIsland 原生控制台窗口" loading="lazy">
+                </div>
+              </div>
+
+              <!-- Minimal bottom chapter navigation -->
+              <div class="is-bottom">
+                <button type="button" style="visibility:hidden">↑ 01</button>
+                <div class="is-progress" aria-hidden="true"><b>01</b><i></i>04</div>
+                <button type="button">02　桌面实装 ↓</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </dialog>
+      <dialog id="airlink" aria-label="AirLink"><iframe title="AirLink" allow="fullscreen"></iframe></dialog>
+      <dialog id="creative-view" aria-labelledby="creative-name">
+        <div class="creative-bar">
+          <button type="button" data-en="← Work">← 返回作品</button>
+          <strong id="creative-name"></strong>
+          <a target="_blank" rel="noopener" data-en="New tab ↗">单独打开 ↗</a>
+        </div>
+      </dialog>
+      <dialog id="viewer" aria-labelledby="viewer-name">
+        <div class="strip"><h2 id="viewer-name"></h2><button type="button" aria-label="关闭" data-en-aria-label="Close">×</button></div>
+        <div class="viewer-media">
+          <video muted playsinline controls preload="none" aria-labelledby="viewer-name"></video>
+          <span class="viewer-hit" aria-hidden="true" hidden></span>
+        </div>
+        <div class="viewer-caption">
+          <p></p>
+          <button type="button" class="viewer-enter" hidden><span data-en="Explore project">进入项目</span><span aria-hidden="true">↗</span></button>
+        </div>
+      </dialog>
+      <dialog id="landscape" aria-label="地平线 西之绝境" data-en-aria-label="Horizon Forbidden West">
+        <button type="button" aria-label="关闭大图" data-en-aria-label="Close full image"><img alt="" width="3840" height="2160" loading="lazy" src="assets/game.webp"><span aria-hidden="true">×</span></button>
+      </dialog>
+      <dialog id="qr-modal" aria-labelledby="qr-title">
+        <div class="strip"><h2 id="qr-title"></h2><button class="qr-close" type="button" aria-label="关闭二维码" data-en-aria-label="Close QR code">×</button></div>
+        <img src="assets/qr-wechat.webp" width="560" height="560" alt="" id="qr-image" loading="lazy">
+        <div id="wechat-note" data-en="Scan in WeChat or save a screenshot and open it in WeChat to add me.">用微信扫一扫，或截图后在微信中识别，添加我为好友。</div>
+        <div id="xhs-note" hidden>
+          <button type="button" data-copy="863089260" data-en="COPY ID 863089260">复制小红书号 863089260</button>
+          <a href="https://xhslink.com/m/2z1Oz38Jw6K" target="_blank" rel="noopener noreferrer" data-en="OPEN PROFILE ↗">打开主页 ↗</a>
+        </div>
+        <div role="status"></div>
+      </dialog>
+      <div id="copy-feedback" role="status"></div>
+      <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="qr-symbol" viewBox="0 0 32 32"><path fill="currentColor" fill-rule="evenodd" d="M2 2h12v12H2ZM5 5v6h6V5ZM18 2h12v12H18ZM21 5v6h6V5ZM2 18h12v12H2ZM5 21v6h6v-6ZM18 18h5v5h-5Zm8 0h4v4h-4Zm-8 8h4v4h-4Zm7-1h5v5h-5Z"/></symbol></svg>
+  </body>
+</html>

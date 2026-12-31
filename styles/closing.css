@@ -1,0 +1,674 @@
+.night,
+.talk {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 100svh;
+  padding: var(--edge) var(--pad);
+  gap: 3.5rem;
+}
+.night {
+  background: #080706;
+}
+.night__bar,
+.talk__bar {
+  border-bottom: 1px solid #ffffff50;
+  padding-bottom: 1.2rem;
+}
+.night__bar a,
+.sequence a,
+.sequence b,
+.play h2 span,
+.scene-title,
+.zoom-game {
+  color: var(--yellow);
+}
+.night button:not(#television):hover {
+  text-decoration: underline;
+}
+.play__body {
+  display: grid;
+  grid-template-columns: 37% 58%;
+  align-items: center;
+  justify-content: space-between;
+}
+.play h2 {
+  letter-spacing: -0.017em;
+  font-size: min(12vw, 20svh);
+  line-height: 1.01;
+  margin: 0 0 0.22em -0.025em;
+}
+.scene-title {
+  display: flex;
+  align-items: center;
+  gap: 1.4rem;
+  font: 600 clamp(2.5rem, 2.6vw, 5rem)/1.2 Space;
+  letter-spacing: -0.05em;
+}
+.scene-title span {
+  font: 400 0.45em Plex;
+  letter-spacing: 0.05em;
+  border: 1px solid;
+  padding: 0.2em 0.42em;
+}
+.night p,
+.talk p,
+#wechat-note {
+  font:
+    400 clamp(1.5rem, 1.14vw, 2.1rem)/1.8 "PingFang SC",
+    sans-serif;
+  text-wrap: pretty;
+}
+.night p {
+  margin-top: 1.2rem;
+  max-width: 30em;
+  color: #dedbd3;
+}
+.cinema {
+  position: relative;
+  min-width: 0;
+}
+#television {
+  position: relative;
+  display: block;
+  width: 100%;
+  cursor: zoom-in;
+  isolation: isolate;
+}
+.cinema__room {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.cinema__screen {
+  position: absolute;
+  left: 15.15%;
+  top: 2.06%;
+  width: 69.35%;
+  height: 51.45%;
+  clip-path: polygon(0 0.65%, 99.8% 0, 100% 99.5%, 0 100%);
+  object-fit: cover;
+  object-position: 50% 38%;
+  background: #080706;
+  transition: filter 0.45s;
+}
+#television:hover .cinema__screen {
+  filter: brightness(1.09);
+}
+.viewfinder {
+  position: absolute;
+  left: var(--cx, 50%);
+  top: var(--cy, 27%);
+  transform: translate(-50%, -50%) scale(0.5);
+  display: grid;
+  place-items: center;
+  width: 6rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--yellow);
+  color: var(--ink);
+  font: 3rem/1 sans-serif;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    transform 0.24s,
+    opacity 0.2s;
+}
+@media (hover: hover) and (pointer: fine) {
+  #television:hover {
+    cursor: none;
+  }
+  #television:hover .viewfinder {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+.cinema .strip {
+  min-height: 4.4rem;
+  margin-top: 0.8rem;
+}
+.zoom-game,
+.load-again {
+  min-height: 4.4rem;
+}
+.sequence i {
+  flex: 1;
+  height: 1px;
+  background: #ffffff54;
+  margin: 0 1vw;
+}
+.sequence i:before {
+  content: "";
+  display: block;
+  width: 50%;
+  height: 100%;
+  background: var(--yellow);
+}
+.gym {
+  background: #070707;
+  gap: 2rem;
+}
+.gym__photo {
+  position: absolute;
+  inset: 0 0 auto auto;
+  z-index: -2;
+  width: 83%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 70% 50%;
+}
+.gym:before {
+  position: absolute;
+  inset: 0;
+  content: "";
+  z-index: -1;
+  background:
+    linear-gradient(90deg, #070707 17%, #070707aa 37%, transparent 73%),
+    linear-gradient(#070707c9, transparent 20%, transparent 46%, #070707 82%);
+}
+.gym__body {
+  padding-top: 3svh;
+}
+.gym .scene-title {
+  color: var(--paper);
+}
+.lift {
+  font: 400 min(17.5vw, 26svh)/1.18 Anton;
+  letter-spacing: 0.008em;
+  white-space: nowrap;
+  display: flex;
+  align-items: baseline;
+  gap: 0.06em;
+  margin: 1.3rem 0 0.07em -0.02em;
+  color: var(--yellow);
+}
+.lift span {
+  font-size: 0.35em;
+  letter-spacing: -0.01em;
+}
+.lift i {
+  font: 400 0.62em/1 Space;
+  align-self: center;
+  margin: 0 0.15em 0 0.12em;
+}
+.gym p {
+  max-width: min(41vw, 28em);
+}
+.training-log .sequence i:before {
+  width: 100%;
+}
+.barbell {
+  display: block;
+  position: static;
+  width: min(100%, 140svh);
+  height: auto;
+  margin: 0 auto 1rem;
+  overflow: visible;
+}
+.plate {
+  transform: translateX(var(--pos));
+  opacity: var(--alpha);
+}
+.plate text {
+  text-anchor: middle;
+  fill: white;
+  font: 400 23px Anton;
+}
+.plate--inner {
+  --alpha: var(--loaded1, 1);
+  --pos: calc(var(--start) + var(--side) * var(--slide1, 0px));
+}
+.plate--outer {
+  --alpha: var(--loaded2, 1);
+  --pos: calc(var(--end) + var(--side) * var(--slide2, 0px));
+}
+.weights--left {
+  --start: 147px;
+  --end: 100px;
+  --side: -1;
+}
+.weights--right {
+  --start: 1003px;
+  --end: 1056px;
+  --side: 1;
+}
+.talk {
+  background: var(--yellow);
+  color: var(--ink);
+  gap: 2svh;
+  padding-block: 4svh;
+}
+.talk__bar,
+.talk__end {
+  border-color: currentColor;
+}
+.pitch {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.pitch h2 {
+  letter-spacing: -0.018em;
+  font-size: min(10.65vw, 16.5svh);
+  line-height: 1.055;
+  margin: 0 0 0 -0.024em;
+  white-space: nowrap;
+}
+.pitch__arrow {
+  width: min(15vw, 22svh);
+  height: auto;
+  transition: transform 0.44s var(--ease);
+}
+.talk:has(.mail:hover) .pitch__arrow {
+  transform: translate(-6%, 6%);
+}
+.talk__note {
+  margin: clamp(1.8rem, 2.6svh, 4rem) 0 clamp(2rem, 3svh, 4.5rem);
+}
+.talk__note p {
+  max-width: 49em;
+  font-size: clamp(1.55rem, 1.32vw, 2.4rem);
+  line-height: 1.65;
+}
+.talk__note p + p {
+  margin-top: 0.55em;
+  font-weight: 600;
+  word-break: auto-phrase;
+}
+.mail {
+  display: flex;
+  gap: 1.8rem;
+  align-items: center;
+  justify-content: space-between;
+  border-block: 1px solid;
+  padding-block: 1.3rem;
+}
+.mail__link {
+  font: 600 min(5.6vw, 10svh)/1.2 Space;
+  letter-spacing: -0.04em;
+  position: relative;
+  isolation: isolate;
+  transition: color 0.36s;
+}
+.mail__link:before {
+  content: "";
+  position: absolute;
+  inset: 0 -0.08em;
+  background: var(--ink);
+  z-index: -1;
+  transform-origin: left;
+  transform: scaleX(0);
+  transition: transform 0.42s var(--ease);
+}
+.mail__link:is(:hover, :focus-visible) {
+  color: var(--yellow);
+}
+.mail__link:is(:hover, :focus-visible):before {
+  transform: scaleX(1);
+}
+.copy-mail,
+.channels > * {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  min-height: 4.4rem;
+  white-space: nowrap;
+}
+.copy-mail {
+  border: 1.5px solid;
+  padding: 0 1.5rem;
+  font-size: clamp(1.2rem, 1.12vw, 2rem);
+  border-radius: 10rem;
+}
+.copy-mail:hover {
+  color: var(--yellow);
+  background: var(--ink);
+  border-color: var(--ink);
+}
+.channels {
+  display: flex;
+  align-items: center;
+  gap: 3.8vw;
+  margin-top: 1.4rem;
+  font:
+    600 clamp(1.6rem, 1.4vw, 2.4rem) Space,
+    sans-serif;
+}
+.channels svg {
+  width: 1.3em;
+  height: 1.3em;
+}
+.channels :is(button, a):hover span {
+  text-decoration: underline;
+  text-underline-offset: 0.28em;
+}
+.git-icon {
+  opacity: 1;
+}
+.git-icon svg {
+  width: 1.3em;
+  height: 1.3em;
+}
+.talk__end {
+  border-top: 1px solid;
+  padding-top: 1.6rem;
+}
+.restart {
+  gap: 2rem;
+}
+.restart img {
+  width: clamp(5rem, 6vw, 10rem);
+  filter: brightness(0);
+  transition: transform 0.45s var(--ease);
+}
+.restart:hover img {
+  transform: translateY(-6%) rotate(-9deg);
+}
+#copy-feedback {
+  position: fixed;
+  bottom: 4vh;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--ink);
+  color: var(--yellow);
+  padding: 1rem 2rem;
+  z-index: 10;
+  text-align: center;
+}
+#copy-feedback:empty {
+  display: none;
+}
+html:has(:is(#qr-modal, #landscape)[open]) {
+  overflow: hidden;
+}
+#qr-modal,
+#landscape {
+  margin: auto;
+  border: 0;
+  overscroll-behavior: contain;
+}
+:is(#qr-modal, #landscape)::backdrop {
+  background: #070707e8;
+}
+#landscape {
+  background: none;
+  overflow: hidden;
+  max-width: none;
+  max-height: none;
+  transform-origin: 0 0;
+}
+#landscape button {
+  display: block;
+  position: relative;
+  cursor: zoom-out;
+}
+#landscape img {
+  width: min(95vw, 164svh);
+  height: auto;
+  display: block;
+}
+#landscape span {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  width: 4.4rem;
+  background: var(--ink);
+  color: var(--yellow);
+  font: 3rem/4.4rem Space;
+}
+#qr-modal {
+  width: min(92vw, 39rem);
+  max-height: 93svh;
+  padding: 1.6rem 2.4rem 2.4rem;
+  background: var(--paper);
+  color: var(--ink);
+}
+#qr-modal h2 {
+  font: 600 2.1rem Space;
+  letter-spacing: -0.04em;
+  margin: 0;
+}
+.qr-close {
+  justify-content: center;
+  width: 4.4rem;
+  height: 4.4rem;
+  font: 3rem Space;
+}
+#qr-image {
+  display: block;
+  width: min(100%, 56svh);
+  height: auto;
+  margin: 1rem auto 1.4rem;
+}
+#qr-modal [role="status"] {
+  text-align: center;
+}
+#xhs-note:not([hidden]) {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  font-size: 1.3rem;
+}
+#xhs-note > * {
+  min-height: 4.4rem;
+  text-decoration: underline;
+}
+@media (max-width: 800px), (max-aspect-ratio: 11/10) {
+  .play__body {
+    grid-template-columns: 100%;
+    gap: 3rem;
+  }
+  .play h2 {
+    font-size: 16.3vw;
+    white-space: nowrap;
+    line-height: 1.1;
+  }
+  .play h2 br {
+    display: none;
+  }
+
+  .night p {
+    max-width: 39em;
+  }
+  .cinema {
+    width: min(100%, 70svh);
+    margin: auto;
+  }
+  .gym__photo {
+    width: 100%;
+    height: 75%;
+    object-position: 55% 50%;
+  }
+  .gym:before {
+    background: linear-gradient(
+      #070707b0,
+      transparent 20%,
+      #07070740 31%,
+      #070707 73%
+    );
+  }
+  .gym__body {
+    margin-top: auto;
+    padding-top: 25svh;
+  }
+  .gym p {
+    max-width: 26em;
+  }
+  .lift {
+    font-size: 25vw;
+  }
+  .barbell {
+    margin: 1rem auto 2rem;
+  }
+  .pitch h2 {
+    font-size: 12.5vw;
+  }
+  .pitch__arrow {
+    width: 10vw;
+  }
+  .channels {
+    font-size: 1.5rem;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+  .mail__link {
+    font-size: 6.6vw;
+  }
+  .talk__note p {
+    max-width: 32em;
+  }
+}
+@media (max-width: 600px) {
+  .night,
+  .talk {
+    gap: 2rem;
+  }
+  .play__body {
+    gap: 2rem;
+  }
+  .night p {
+    font-size: 1.45rem;
+    line-height: 1.7;
+  }
+  .mail {
+    gap: 0.8rem;
+  }
+  .copy-mail {
+    border: none;
+    padding: 0;
+    width: 4.4rem;
+    justify-content: center;
+  }
+  .copy-mail svg {
+    width: 2.4rem;
+    height: 2.4rem;
+  }
+  .copy-mail span {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .mail__link {
+    font-size: 7.3vw;
+  }
+  .channels {
+    gap: 0;
+    justify-content: space-between;
+    font-size: clamp(1.2rem, 3.3vw, 1.5rem);
+  }
+  .channels > * {
+    gap: 0.35rem;
+  }
+  .channels button svg {
+    display: none;
+  }
+  .pitch__arrow {
+    display: none;
+  }
+  .pitch h2 {
+    font-size: 13.15vw;
+  }
+  .restart {
+    gap: 1rem;
+  }
+  .talk__end {
+    letter-spacing: -0.03em;
+  }
+  #qr-modal {
+    padding: 1rem 1.6rem 2rem;
+  }
+}
+@media (max-width: 380px) {
+  header nav {
+    gap: 0.9rem;
+  }
+  header nav a,
+  header .language {
+    font-size: 1.15rem;
+  }
+  nav .language svg {
+    display: none;
+  }
+  .mark img {
+    width: 3.1rem;
+  }
+}
+@media (max-height: 570px) and (orientation: landscape) {
+  .night,
+  .talk {
+    gap: 2rem;
+    padding-block: 2rem;
+  }
+  .play__body {
+    grid-template-columns: 43% 53%;
+  }
+  .night p {
+    font-size: 1.3rem;
+    line-height: 1.5;
+  }
+  .play h2 {
+    font-size: 7.2vw;
+    white-space: nowrap;
+  }
+  .play h2 br {
+    display: none;
+  }
+  .barbell {
+    width: 72%;
+  }
+  .pitch h2 {
+    font-size: 9vw;
+  }
+}
+.talk p {
+  text-wrap: balance;
+}
+@media (prefers-reduced-motion: reduce) {
+  #television:hover {
+    cursor: zoom-in;
+  }
+  #television .viewfinder {
+    display: none;
+  }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .cinema,
+    .pitch,
+    .gym__body {
+      animation: revealScene linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 78%;
+    }
+    .play__copy,
+    .talk__body .mail {
+      animation: upScene linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+    @keyframes revealScene {
+      from {
+        clip-path: inset(0 0 90% 0);
+      }
+      to {
+        clip-path: inset(0 -2% -2% -2%);
+      }
+    }
+    @keyframes upScene {
+      from {
+        transform: translateY(3rem);
+        opacity: 0.35;
+      }
+      to {
+        transform: none;
+        opacity: 1;
+      }
+    }
+  }
+}

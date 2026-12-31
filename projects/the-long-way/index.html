@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>The Long Way — 李东晓</title>
+    <meta name="theme-color" content="#ffb453" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23fc5324'/%3E%3Cpath fill='%23fff3c9' d='M13 8h6l9 18H4z'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="trip.css" />
+  </head>
+  <body>
+    <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position: absolute">
+      <defs>
+        <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7" /></symbol>
+        <symbol id="cam" viewBox="0 0 24 24">
+          <path d="M2 7h5l2-3h6l2 3h5v13H2Z" />
+          <circle cx="12" cy="13" r="4" />
+        </symbol>
+        <symbol id="cross" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19" /></symbol>
+      </defs>
+    </svg>
+    <main id="view">
+      <canvas id="scene" aria-label="Illustrated road trip through four landscapes. Drag to steer."></canvas>
+      <div class="grain"></div>
+      <header>
+        <button id="home" aria-label="李东晓 — return to cover">
+          <svg viewBox="0 0 50 34">
+            <path fill="currentColor" d="M0 0H12L25 34H13ZM16 0H28L41 34H29Z" />
+            <path fill="#f24419" d="M34 0H49L42 18Z" /></svg
+          >李东晓
+        </button>
+        <button id="sound" aria-label="Sound" aria-pressed="false">
+          <span class="wave"><i></i><i></i><i></i><i></i><i></i></span><span id="soundText">Sound off</span>
+        </button>
+        <button id="menu" aria-haspopup="dialog">
+          Index<svg viewBox="0 0 26 22"><path d="M0 7h26M0 15h26" /></svg>
+        </button>
+      </header>
+      <section id="cover">
+        <div class="tag"><b></b> VOL. 04 <span></span> INTERACTIVE ROAD TRIP</div>
+        <h1>THE LONG<br />WAY<span>.</span></h1>
+        <button id="drive">
+          Start driving <svg><use href="#arrow" /></svg>
+        </button>
+      </section>
+      <section id="hud" hidden>
+        <div class="tag"><b></b><span id="distance"></span></div>
+        <h2 id="location"></h2>
+        <div class="actions">
+          <button id="play" class="round" aria-label="Pause"></button>
+          <button id="save" class="round" aria-label="Save postcard" title="Save postcard (S)">
+            <svg><use href="#cam" /></svg>
+          </button>
+          <button id="info" class="round" aria-label="Driving guide">?</button>
+        </div>
+      </section>
+      <div id="status" role="status" hidden></div>
+      <footer>
+        <div class="caption">
+          <span id="counter">01</span>
+          <div><small id="time">06:18 AM</small><strong id="place">Red Rock Valley</strong></div>
+        </div>
+        <nav aria-label="Road trip stops"><div class="line"></div></nav>
+        <div class="step">
+          <button id="prev" class="round" aria-label="Previous stop">
+            <svg><use href="#arrow" /></svg></button
+          ><button id="next" class="round" aria-label="Next stop">
+            <svg><use href="#arrow" /></svg>
+          </button>
+        </div>
+      </footer>
+    </main>
+    <dialog aria-labelledby="directory">
+      <div class="row">
+        <span id="directory">The Long Way / Vol. 04</span
+        ><button class="round" id="close" aria-label="Close">
+          <svg><use href="#cross" /></svg>
+        </button>
+      </div>
+      <div id="stops"></div>
+      <div class="help">
+        Drag or use ← → to steer. Hold ↑ to accelerate, ↓ to brake.<br />Scroll to travel between stops. Space
+        pauses the drive. S saves a postcard.
+      </div>
+      <div class="others">
+        <a href="../../index.html#catalog" data-portfolio-home>← Portfolio</a
+        ><a href="../unfolded/index.html">01 Unfolded ↗</a
+        ><a href="../experiments/index.html">02 Experiments ↗</a
+        ><a href="../after-hours/index.html">03 After Hours ↗</a
+        ><a href="../beyond-the-frame/index.html">05 Beyond the Frame ↗</a
+        ><a href="../portal/index.html#4" class="portal-link">06 Portal ↗</a>
+      </div>
+    </dialog>
+    <script src="land.js"></script>
+    <script src="car.js"></script>
+    <script src="trip.js"></script>
+      <script src="../embed.js" data-page="the-long-way/index.html"></script>
+  </body>
+</html>

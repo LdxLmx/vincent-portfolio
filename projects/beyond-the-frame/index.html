@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#233be1" />
+    <title>Beyond the Frame — 李东晓</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect fill='%23233be1' height='48' width='48'/%3E%3Cpath d='M6 29l18 10 18-10M6 22l18 10 18-10M6 15l18 10 18-10-18-9Z' fill='none' stroke='%23ddfa42' stroke-width='3'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="frame.css" />
+  </head>
+  <body>
+    <svg style="position: absolute" width="0" height="0" aria-hidden="true">
+      <defs>
+        <symbol id="a" viewBox="0 0 24 24"><path d="M2 12h19m-8-8 8 8-8 8" /></symbol>
+        <symbol id="layers" viewBox="0 0 28 28">
+          <path d="M2 9l12-6 12 6-12 6zM2 14l12 6 12-6M2 19l12 6 12-6" />
+        </symbol>
+        <symbol id="x" viewBox="0 0 24 24"><path d="M4 4l16 16M4 20 20 4" /></symbol>
+      </defs>
+    </svg>
+    <main>
+      <div id="grid"></div>
+      <header>
+        <button id="home" aria-label="李东晓 — cover">
+          <svg viewBox="0 0 50 34">
+            <path fill="currentColor" d="M0 0H12L25 34H13ZM16 0H28L41 34H29Z" />
+            <path fill="var(--acid)" d="M34 0H49L42 18Z" /></svg
+          >李东晓
+        </button>
+        <button id="wire" aria-pressed="false">
+          <svg viewBox="0 0 24 24">
+            <path
+              d="M12 1 22 6.5V17.5L12 23 2 17.5V6.5ZM2 6.5l10 5.5 10-5.5M12 12v11M12 1v11L2 17.5M12 12l10 5.5"
+            /></svg
+          >Wireframe
+        </button>
+        <button id="index">
+          Index<svg viewBox="0 0 26 22"><path d="M0 7h26M0 15h26" /></svg>
+        </button>
+      </header>
+      <div id="space">
+        <svg id="links" aria-hidden="true"></svg>
+        <div class="sheet" id="source"><canvas></canvas></div>
+        <div class="sheet" id="layout"><canvas></canvas></div>
+        <div class="sheet" id="type"><canvas></canvas></div>
+        <div class="sheet" id="art">
+          <div id="glass"></div>
+          <div id="shade"></div>
+          <canvas id="knot"></canvas>
+        </div>
+      </div>
+      <section class="chapter" id="cover">
+        <div class="eyebrow">
+          <svg><use href="#layers" /></svg> VOL. 05 <i></i> DIGITAL ANATOMY
+        </div>
+        <h1>BEYOND<br />THE FRAME<span>.</span></h1>
+        <button class="cta" data-page="1">
+          Pull apart <svg><use href="#a" /></svg>
+        </button>
+      </section>
+      <section class="chapter" id="split" hidden>
+        <div class="description">
+          <h2>Inside the frame<span>.</span></h2>
+          <p>Drag to orbit. Select a layer to inspect it.</p>
+        </div>
+        <div id="selectors"></div>
+      </section>
+      <section class="chapter" id="detail" hidden>
+        <div class="eyebrow">INSPECTOR <i></i> <span id="no"></span></div>
+        <h2 id="name"></h2>
+        <p id="copy"></p>
+        <div id="layerkeys"></div>
+        <label id="adjust"
+          ><span id="label"></span><output id="value"></output><input id="slider" type="range" min="0" max="100"
+        /></label>
+        <button class="cta" data-page="3">
+          Put together <svg><use href="#a" /></svg>
+        </button>
+      </section>
+      <section class="chapter" id="print" hidden>
+        <div class="eyebrow">PRINT ROOM <i></i> 2400 × 1800 PX</div>
+        <h2>Make it <br />yours<span>.</span></h2>
+        <div id="inks" role="group" aria-label="Poster color"></div>
+        <button class="cta" id="save">
+          Save poster <svg><use href="#a" /></svg>
+        </button>
+      </section>
+      <footer>
+        <button id="pause" class="circle" aria-label="Pause sculpture"></button>
+        <span id="hint"
+          ><svg viewBox="0 0 28 26"><path d="m2 13 5-5m-5 5 5 5M2 13h24l-5-5m5 5-5 5" /></svg
+          ><span>Drag to rotate</span></span
+        >
+        <nav aria-label="Chapters"></nav>
+        <div>
+          <button id="prev" class="circle" aria-label="Previous chapter">
+            <svg><use href="#a" /></svg></button
+          ><button id="next" class="circle" aria-label="Next chapter">
+            <svg><use href="#a" /></svg>
+          </button>
+        </div>
+      </footer>
+      <div id="message" hidden role="status"></div>
+    </main>
+    <dialog aria-labelledby="title">
+      <div>
+        <span id="title">VOL. 05 / BEYOND THE FRAME</span
+        ><button class="circle" id="close" aria-label="Close">
+          <svg><use href="#x" /></svg>
+        </button>
+      </div>
+      <div id="menu"></div>
+      <p>Scroll or swipe up to turn the page. Press 1–4 to jump, W for wireframe and Space to pause.</p>
+      <aside>
+        <a href="../../index.html#catalog" data-portfolio-home>← Portfolio</a
+        ><a href="../unfolded/index.html">01 Unfolded ↗</a
+        ><a href="../experiments/index.html">02 Experiments ↗</a
+        ><a href="../after-hours/index.html">03 After Hours ↗</a
+        ><a href="../the-long-way/index.html">04 The Long Way ↗</a
+        ><a href="../portal/index.html#5" class="portal-link">06 Portal ↗</a>
+      </aside>
+    </dialog>
+    <script src="knot.js"></script>
+    <script src="frame.js"></script>
+      <script src="../embed.js" data-page="beyond-the-frame/index.html"></script>
+  </body>
+</html>

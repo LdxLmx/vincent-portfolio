@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#090d19" />
+    <title>Portal — 李东晓</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath fill='%23090e1d' d='M0 0h48v48H0z'/%3E%3Cpath d='M10 40V21a14 14 0 1 1 28 0v19z' stroke='%23ffcf8e' fill='none' stroke-width='3'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="portal.css" />
+  </head>
+  <body>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <defs>
+        <symbol id="arrow" viewBox="0 0 26 26"><path d="M2 13h22m-9-9 9 9-9 9" /></symbol>
+        <symbol id="star" viewBox="0 0 28 28">
+          <path fill="currentColor" stroke="none" d="M14 0Q15 13 27 14Q15 15 14 28Q13 15 1 14Q13 13 14 0" />
+        </symbol>
+      </defs>
+    </svg>
+    <main>
+      <canvas id="sky" aria-hidden="true"></canvas>
+      <div id="mast">
+        <h1>PORTAL</h1>
+        <div>
+          <i></i><svg><use href="#star" /></svg><i></i>
+        </div>
+      </div>
+      <canvas id="water" aria-hidden="true"></canvas>
+      <div id="doors" role="group" aria-label="Choose a world"></div>
+      <header class="bar">
+        <button id="home" aria-label="李东晓 — reset gallery">
+          <svg viewBox="0 0 50 34">
+            <path fill="currentColor" d="M0 0H12L25 34H13ZM16 0H28L41 34H29Z" />
+            <path fill="#f5b179" d="M34 0H49L42 18Z" /></svg
+          >李东晓
+        </button>
+        <button id="sound" aria-label="Lake sounds" aria-pressed="false">
+          <span class="wave"><i></i><i></i><i></i><i></i><i></i></span><span id="soundText">Sound off</span>
+        </button>
+        <button id="index" aria-haspopup="dialog">
+          Index<svg viewBox="0 0 24 22"><path d="M0 7h24M0 15h24" /></svg>
+        </button>
+      </header>
+      <section class="bar" aria-label="Current selection">
+        <button id="prev" class="circle" aria-label="Previous project">
+          <svg><use href="#arrow" /></svg>
+        </button>
+        <a href="../the-long-way/index.html" id="enter"
+          ><span id="name" aria-live="polite">The Long Way</span>
+          <small
+            >ENTER PROJECT<svg><use href="#arrow" /></svg></small
+        ></a>
+        <button id="next" class="circle" aria-label="Next project">
+          <svg><use href="#arrow" /></svg>
+        </button>
+      </section>
+      <footer class="bar">
+        <div>
+          <svg viewBox="0 0 30 20"><path d="M2 10h26m-5-5 5 5-5 5M7 5l-5 5 5 5" /></svg> Drag to browse
+        </div>
+        <div>
+          <span id="counter">04</span><span id="track"><i></i></span>05
+        </div>
+      </footer>
+      <div id="blind"></div>
+    </main>
+    <dialog aria-labelledby="menuTitle">
+      <div>
+        <span id="menuTitle">06　/　PORTAL</span
+        ><button class="circle" id="close" aria-label="Close">
+          <svg viewBox="0 0 26 26"><path d="M4 4l18 18M4 22 22 4" /></svg>
+        </button>
+      </div>
+      <nav aria-label="Project index"></nav>
+      <p>Scroll or drag to browse. Press ← → to move, Enter to visit, and Esc to close this index.</p>
+      <div class="back-home"><a href="../../index.html#catalog" data-portfolio-home>← Portfolio</a></div>
+    </dialog>
+    <script src="../unfolded/paper.js"></script>
+    <script src="../the-long-way/land.js"></script>
+    <script src="../the-long-way/car.js"></script>
+    <script src="../beyond-the-frame/knot.js"></script>
+    <script src="horizon.js"></script>
+    <script src="rooms.js"></script>
+    <script src="portal.js"></script>
+      <script src="../embed.js" data-page="portal/index.html"></script>
+  </body>
+</html>

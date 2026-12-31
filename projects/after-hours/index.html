@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0a1914" />
+    <title>After Hours — Snowlight Christmas · 李东晓</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' fill='%230d241c' rx='11'/%3E%3Cpath fill='%23f2c563' d='M24 7l3 8 8 1-6 5 2 8-7-4-7 4 2-8-6-5 8-1z'/%3E%3Cpath fill='%232e7d55' d='M24 19l11 16H13z'/%3E%3Crect x='21' y='35' width='6' height='6' rx='1' fill='%23c92b2a'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="style.css?v=20261231h" />
+  </head>
+  <body>
+    <main data-sky="0">
+      <canvas id="dust" aria-hidden="true"></canvas>
+      <canvas
+        id="room"
+        aria-label="After Hours 圣诞音乐小屋 3D 场景。拖动旋转视角，点击房间内五件乐器物件点亮 Snowlight 五声部，点击圣诞树全开。"
+      ></canvas>
+
+      <div id="fallback-stage" hidden>
+        <div class="fallback-frame">
+          <img
+            src="assets/holiday-room.png"
+            width="1280"
+            height="1080"
+            alt="After Hours 圣诞音乐小屋"
+            decoding="async"
+          />
+          <button class="fb-spot" data-hit="0" data-on="false" style="left:51%;top:39%" aria-label="电脑 · 钢琴">
+            <span class="fb-dot"></span><span class="fb-tag">钢琴</span>
+          </button>
+          <button class="fb-spot" data-hit="1" data-on="false" style="left:63%;top:45%" aria-label="蘑菇灯 · 钟琴">
+            <span class="fb-dot"></span><span class="fb-tag">钟琴</span>
+          </button>
+          <button class="fb-spot" data-hit="2" data-on="false" style="left:62%;top:69%" aria-label="唱机 · 低音提琴">
+            <span class="fb-dot"></span><span class="fb-tag">低音</span>
+          </button>
+          <button class="fb-spot" data-hit="3" data-on="false" style="left:26%;top:33%" aria-label="窗户 · 雪橇铃">
+            <span class="fb-dot"></span><span class="fb-tag">铃声</span>
+          </button>
+          <button class="fb-spot" data-hit="4" data-on="false" style="left:69%;top:27%" aria-label="版画 · 弦乐">
+            <span class="fb-dot"></span><span class="fb-tag">弦乐</span>
+          </button>
+          <button class="fb-spot fb-tree" data-hit="5" data-on="false" style="left:19%;top:53%" aria-label="圣诞树 · 五轨全开">
+            <span class="fb-dot"></span><span class="fb-tag">全开</span>
+          </button>
+        </div>
+        <div id="fallback-badge">
+          <span id="fb-label">轻量互动模式</span>
+          <button id="retry-3d" type="button">重试 3D</button>
+        </div>
+      </div>
+
+      <div id="pins"></div>
+
+      <header>
+        <button id="brand" type="button" aria-label="After Hours home">
+          <svg viewBox="0 0 44 32">
+            <path fill="currentColor" stroke="none" d="M0 0h11l12 32H12zm15 0h11l12 32H27z" />
+            <path fill="var(--red)" stroke="none" d="M30 0h14l-6.9 18.8z" />
+          </svg>
+          李东晓
+        </button>
+        <button id="lang" type="button" aria-label="Switch language">EN</button>
+        <button id="sound" type="button" aria-pressed="false">
+          <svg viewBox="0 0 28 24"><path d="M2 10v4m6-10v16m6-18v20m6-15v10m6-7v4" /></svg>
+          <span id="sound-label">播放 Snowlight</span>
+        </button>
+        <button id="index" type="button" aria-haspopup="dialog">
+          <span id="index-label">目录</span>
+          <svg viewBox="0 0 28 24"><path d="M1 8h26M1 16h26" /></svg>
+        </button>
+      </header>
+
+      <section id="cover">
+        <div class="eyebrow">
+          <b></b>
+          <span id="eyebrow-vol">VOL. 03</span>
+          <i></i>
+          <span id="eyebrow-sub">圣诞音乐盒 · SNOWLIGHT</span>
+        </div>
+        <h1>AFTER<br /><em>HOURS</em></h1>
+        <p id="intro">点物件加入乐器，再点一次关闭。点圣诞树，听五件乐器合奏。</p>
+        <div class="hero-actions">
+          <button class="primary" id="start-play" type="button">
+            <span id="start-play-label">开始演奏</span>
+            <svg id="play-icon" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="currentColor" stroke="none" /></svg>
+          </button>
+          <button class="secondary" id="toggle-all" type="button">
+            <span id="toggle-all-label">五轨全开</span>
+          </button>
+          <button class="ghost" id="tour-btn" type="button">
+            <span id="tour-label">特写漫游</span>
+          </button>
+        </div>
+      </section>
+
+      <section id="detail" hidden>
+        <button id="back" type="button">
+          <svg viewBox="0 0 24 24"><path d="M22 12H2l9-9M2 12l9 9" /></svg>
+          <span id="back-label">返回全景</span>
+        </button>
+        <div id="object" aria-live="polite">
+          <div class="eyebrow"><b></b><span id="count"></span></div>
+          <h2></h2>
+          <div id="obj-voice"></div>
+          <p></p>
+          <div class="detail-actions">
+            <button id="action" class="primary" type="button"></button>
+            <button id="alt-action" class="secondary" type="button" hidden></button>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        <div class="footer-row footer-main">
+          <div id="sky" aria-label="Time of day" role="group">
+            <button type="button" aria-label="雪夜" title="雪夜" aria-pressed="true">
+              <svg viewBox="0 0 24 24">
+                <path d="M20.6 15.5A9.1 9.1 0 0 1 8.5 3.4a9.1 9.1 0 1 0 12.1 12.1Z" />
+                <path d="M18 2v6m-3-3h6" />
+              </svg>
+            </button>
+            <button type="button" aria-label="壁炉黄昏" title="壁炉黄昏" aria-pressed="false">
+              <svg viewBox="0 0 24 24">
+                <path d="M1 17h22M5 21h14M6 17a6 6 0 0 1 12 0M12 3v4M2 7l3 3m17-3-3 3" />
+              </svg>
+            </button>
+            <button type="button" aria-label="冬晨" title="冬晨" aria-pressed="false">
+              <svg viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="5" />
+                <path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2" />
+              </svg>
+            </button>
+          </div>
+
+          <div id="mixer" aria-label="Snowlight 乐器音轨">
+            <div class="mixer-meta">
+              <span class="song-title">SNOWLIGHT</span>
+              <div class="beat-dots" aria-hidden="true">
+                <i class="dot" data-dot="0"></i>
+                <i class="dot" data-dot="1"></i>
+                <i class="dot" data-dot="2"></i>
+                <i class="dot" data-dot="3"></i>
+                <i class="dot" data-dot="4"></i>
+              </div>
+              <span id="progress-label">0/5</span>
+            </div>
+            <div class="track-list" role="group" aria-label="五声部开关">
+              <button class="track-btn" type="button" data-track="0" aria-pressed="false">
+                <svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M7 5v8m5-8v8m5-8v8"/></svg>
+                <span class="track-name">钢琴</span>
+              </button>
+              <button class="track-btn" type="button" data-track="1" aria-pressed="false">
+                <svg viewBox="0 0 24 24"><path d="M12 3v3m-6 8a6 6 0 0 1 12 0v2H6zm2 4h8m-4 0v2"/></svg>
+                <span class="track-name">钟琴</span>
+              </button>
+              <button class="track-btn" type="button" data-track="2" aria-pressed="false">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.6"/><path d="M12 3a9 9 0 0 1 6.4 2.6"/></svg>
+                <span class="track-name">低音</span>
+              </button>
+              <button class="track-btn" type="button" data-track="3" aria-pressed="false">
+                <svg viewBox="0 0 24 24"><path d="M12 3l-1.5 3.5L7 8l3.5 1.5L12 13l1.5-3.5L17 8l-3.5-1.5zM6 17h12m-9 3h6"/></svg>
+                <span class="track-name">铃声</span>
+              </button>
+              <button class="track-btn" type="button" data-track="4" aria-pressed="false">
+                <svg viewBox="0 0 24 24"><path d="M4 18V6m4 12V4m4 14V8m4 10V5m4 13V9"/></svg>
+                <span class="track-name">弦乐</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="footer-utils">
+            <div id="guide">
+              <svg viewBox="0 0 44 24">
+                <path d="M16 18C-4 16-2 8 16 6m12 0c20 2 20 10 0 12M10 1l6 5-6 4m24 4-6 4 6 5" />
+                <circle cx="22" cy="12" r="2.4" fill="currentColor" />
+              </svg>
+              <span id="guide-label">拖动旋转</span>
+            </div>
+            <button
+              class="round"
+              id="markers"
+              type="button"
+              title="显示或隐藏提示点"
+              aria-label="Hotspots"
+              aria-pressed="true"
+            >
+              <svg viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="8" />
+                <circle cx="12" cy="12" r="2.4" fill="currentColor" />
+                <path d="M12 0v4m0 16v4M0 12h4m16 0h4" />
+              </svg>
+            </button>
+            <button class="round" id="home" type="button" title="重置视角" aria-label="Reset view">
+              <svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 3v7h7" /></svg>
+            </button>
+            <div id="turn" hidden>
+              <button id="prev" class="round" type="button" aria-label="Previous object">
+                <svg viewBox="0 0 24 24"><path d="M22 12H2l9-9M2 12l9 9" /></svg>
+              </button>
+              <button id="next" class="round" type="button" aria-label="Next object">
+                <svg viewBox="0 0 24 24"><path d="M2 12h20l-9-9m9 9-9 9" /></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </footer>
+
+      <div id="toast" role="status" aria-live="polite" hidden></div>
+      <div id="loading"><strong>AFTER HOURS</strong><small id="loading-label">点亮冬夜房间…</small></div>
+    </main>
+
+    <dialog aria-label="Room index">
+      <div class="top">
+        <span id="dialog-title">房间乐器目录</span>
+        <button id="close" type="button">关闭 ✕</button>
+      </div>
+      <nav></nav>
+      <div class="editions">
+        <a href="../../index.html#catalog" data-portfolio-home>← Portfolio</a>
+        <a href="../unfolded/index.html">01　Unfolded ↗</a>
+        <a href="../experiments/index.html">02　Experiments ↗</a>
+        <a href="../the-long-way/index.html">04　The Long Way ↗</a>
+        <a href="../beyond-the-frame/index.html">05　Beyond the Frame ↗</a>
+        <a href="../portal/index.html#3" class="portal-link">06　Portal ↗</a>
+      </div>
+    </dialog>
+
+    <script src="vendor/three.js?v=20261231c"></script>
+    <script src="art.js?v=20261231c"></script>
+    <script src="loft.js?v=20261231c"></script>
+    <script src="studio.js?v=20261231c"></script>
+    <script src="christmas.js?v=20261231c"></script>
+    <script src="music.js?v=20261231c"></script>
+    <script src="main.js?v=20261231e"></script>
+      <script src="../embed.js" data-page="after-hours/index.html"></script>
+  </body>
+</html>

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>Experiments — 李东晓</title>
+    <meta name="theme-color" content="#d5fa45" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23d5fa45'/%3E%3Cpath stroke='%23141413' stroke-width='5' d='M16 3v26M3 16h26M7 7l18 18M7 25L25 7'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="lab.css" />
+  </head>
+  <body>
+    <main id="lab">
+      <h1>Experiments by 李东晓</h1>
+      <div id="view"></div>
+      <header>
+        <button id="home" aria-label="Experiments home">
+          <svg viewBox="0 0 40 40"><path stroke-width="8" d="M20 0v40M0 20h40M6 6l28 28M6 34L34 6" /></svg
+          >李东晓
+        </button>
+        <span class="edition">Creative playground <sup>(02)</sup></span>
+        <button id="sound" aria-label="Sound off" aria-pressed="false">
+          <svg viewBox="0 0 26 26"><path d="M2 11v4m5.5-8v12M13 3v20m5.5-16v12M24 11v4" /></svg
+          ><span>Sound off</span>
+        </button>
+        <button id="menu" aria-haspopup="dialog">
+          Index
+          <svg viewBox="0 0 20 20">
+            <path fill="currentColor" stroke="none" d="M0 0h8v8H0zm12 0h8v8h-8zM0 12h8v8H0zm12 0h8v8h-8z" />
+          </svg>
+        </button>
+      </header>
+      <footer>
+        <div class="legend" aria-live="polite">
+          <div class="label">
+            <span id="num">01</span>
+            <h2>Gravity</h2>
+          </div>
+          <p id="hint"></p>
+        </div>
+        <div class="tools">
+          <button class="round" id="reset" aria-label="Reset experiment" title="Reset (R)">
+            <svg viewBox="0 0 24 24"><path d="M4 10a8.2 8.2 0 1 1 1.4 7M4 3v7h7" /></svg>
+          </button>
+          <button id="action"><span>Drop objects</span><svg viewBox="0 0 24 24"></svg></button>
+          <button class="round" id="pause" aria-label="Pause" title="Pause (Space)">
+            <svg viewBox="0 0 24 24"><path stroke-width="4" d="M8 4v16M16 4v16" /></svg>
+          </button>
+          <button class="round" id="save" aria-label="Save frame as PNG" title="Save frame (S)">
+            <svg viewBox="0 0 24 24"><path d="M12 2v13m-6-6 6 6 6-6M3 15v6h18v-6" /></svg>
+          </button>
+        </div>
+        <div class="turn">
+          <button class="round" id="prev" aria-label="Previous experiment">
+            <svg viewBox="0 0 24 24"><path d="M22 12H2m9-9-9 9 9 9" /></svg>
+          </button>
+          <button class="round" id="next" aria-label="Next experiment">
+            <svg viewBox="0 0 24 24"><path d="M2 12h20m-9-9 9 9-9 9" /></svg>
+          </button>
+        </div>
+      </footer>
+    </main>
+    <dialog id="directory" aria-label="Experiment index">
+      <div class="top">
+        <strong>Experiments</strong
+        ><button id="close">
+          Close <svg viewBox="0 0 24 24"><path d="m3 3 18 18M21 3 3 21" /></svg>
+        </button>
+      </div>
+      <nav></nav>
+      <div class="editions" aria-label="Other volumes">
+        <a href="../../index.html#catalog" data-portfolio-home>← Portfolio</a>
+        <a href="../unfolded/index.html">01 Unfolded ↗</a>
+        <a href="../after-hours/index.html">03 After Hours ↗</a>
+        <a href="../the-long-way/index.html">04 The Long Way ↗</a>
+        <a href="../beyond-the-frame/index.html">05 Beyond the Frame ↗</a>
+        <a href="../portal/index.html#2" class="portal-link">06 Portal ↗</a>
+      </div>
+    </dialog>
+    <script src="vendor/three.js"></script>
+    <script src="gravity.js"></script>
+    <script src="elastic.js"></script>
+    <script src="field.js"></script>
+    <script src="ink.js"></script>
+    <script src="lab.js"></script>
+      <script src="../embed.js" data-page="experiments/index.html"></script>
+  </body>
+</html>

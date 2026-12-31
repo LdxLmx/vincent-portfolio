@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#f5f0e5" />
+    <title>Unfolded — 李东晓</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath fill='%23fa4022' d='M0 4h12l9 22 8-22h11L25 36H14z'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="main.css" />
+    <link rel="stylesheet" href="gallery.css" />
+  </head>
+  <body>
+    <div id="track">
+      <div id="stage">
+        <header>
+          <button class="logo" data-to="0" aria-label="李东晓 — back to front cover">
+            <svg viewBox="0 0 50 34">
+              <path d="M0 0H12L25 34H13ZM16 0H28L41 34H29Z" />
+              <path d="M34 0H49L42 18Z" fill="var(--hot)" /></svg
+            >李东晓<sup>✳</sup>
+          </button>
+          <div class="place"><i></i> XIAMEN, CN <time></time></div>
+          <button id="menu" aria-expanded="false" aria-controls="index">Index <span></span></button>
+        </header>
+        <main>
+          <section id="cover" aria-label="Front cover">
+            <h1 class="headline" aria-label="Unfolded">UNFOLDED</h1>
+            <div class="intro">
+              <div class="eyebrow"><b></b> FOLIO　/　VOL. 01</div>
+              <p>I’m 李东晓, a creative<br />developer exploring type,<br />motion and code.</p>
+              <button class="link" data-to="1">About me <span>↘</span></button>
+            </div>
+            <div class="annotation">
+              <span>FIG. 01</span><br />Paper torus<br /><button
+                id="wire"
+                aria-label="Wireframe"
+                aria-pressed="false"
+                aria-keyshortcuts="D"
+              >
+                ◇ Wireframe</button
+              ><br /><button id="twist">↔ DRAG TO SPIN</button>
+            </div>
+          </section>
+          <section id="profile" aria-label="About 李东晓" inert>
+            <div class="kicker"><span>02　/　ABOUT ME</span><span>✳　VARIABLE TYPE · 李东晓</span></div>
+            <div
+              id="typefield"
+              role="slider"
+              aria-label="Fold 李东晓’s name"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              aria-valuenow="45"
+              tabindex="0"
+            >
+              <h2 class="headline">VINCENT</h2>
+            </div>
+            <div class="bio">
+              <p>I make websites that feel<br />like physical objects.</p>
+              <div>
+                It started with my desk in Xiamen. I drew it in code, turned the screens into doors, and kept
+                going. Now I spend my evenings making paper move in a browser.
+              </div>
+              <button class="link" data-to="2">Print room <span>↘</span></button>
+            </div>
+          </section>
+          <section class="print-room" aria-label="Print room" inert></section>
+          <section id="contact" aria-label="Contact 李东晓" inert>
+            <div class="kicker"><span>04　/　CORRESPONDENCE</span><span>END OF VOLUME　01</span></div>
+            <h2 class="headline">SAY HI.</h2>
+            <button id="business" aria-label="Turn the business card over" aria-pressed="false">
+              <span class="flip">
+                <span class="face"
+                  ><span class="row">李东晓 <span>厦门　CN</span></span
+                  ><span class="mark">V<span>✳</span></span
+                  ><span class="row">CREATIVE DEVELOPER <span>FLIP ↗</span></span></span
+                >
+                <span class="face reverse"
+                  ><span class="row">李东晓 <span>01 / 01</span></span
+                  ><span class="address">1678234603<br />@qq.com</span
+                  ><span class="row">XIAMEN, CHINA<span>↙ RETURN</span></span></span
+                ></span
+              >
+            </button>
+            <div class="contact-links">
+              <a class="link" href="mailto:1678234603@qq.com">Email me <span>↗</span></a
+              ><button class="link" id="copy">Copy email <span>⧉</span></button>
+            </div>
+          </section>
+          <canvas id="paper" aria-hidden="true"></canvas>
+          <div
+            id="handle"
+            role="slider"
+            tabindex="0"
+            aria-label="Spin paper torus"
+            aria-valuemin="0"
+            aria-valuemax="359"
+            aria-valuenow="0"
+          ></div>
+        </main>
+        <footer>
+          <div id="count">01 / 04</div>
+          <div class="folio" aria-label="Chapters"></div>
+          <button id="more"><span>Scroll to unfold</span><b>↓</b></button>
+        </footer>
+      </div>
+    </div>
+    <dialog id="index">
+      <div class="menu-top">INDEX / VOL. 01<button id="close">Close ×</button></div>
+      <nav></nav>
+      <div class="editions" aria-label="Other volumes">
+        <a href="../../index.html#catalog" data-portfolio-home>← Portfolio</a>
+        <a href="../experiments/index.html">02 Experiments ↗</a>
+        <a href="../after-hours/index.html">03 After Hours ↗</a>
+        <a href="../the-long-way/index.html">04 The Long Way ↗</a>
+        <a href="../beyond-the-frame/index.html">05 Beyond the Frame ↗</a>
+        <a href="../portal/index.html#1" class="portal-link">06 Portal ↗</a>
+      </div>
+    </dialog>
+    <canvas id="noise" width="190" height="190" hidden></canvas>
+    <script src="paper.js"></script>
+    <script src="gallery.js"></script>
+    <script src="main.js"></script>
+      <script src="../embed.js" data-page="unfolded/index.html"></script>
+  </body>
+</html>

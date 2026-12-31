@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>AIRLINK. — 李东晓</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="flight.css?v=relay7" />
+  
+<link rel="stylesheet" href="deck.css?v=relay7">
+<link rel="stylesheet" href="relay.css?v=relay7"><body data-theme="black" data-flying="false">
+<div id="track"><div id="deck">
+<header><button id="exit">← Work</button><b><i></i> AIRLINK<span id="num"></span></b><small data-t="概念演示 · 模拟数据|Concept · Simulated data"></small>
+<div><button id="palette" aria-label="Palette"><em></em><span>切换配色</span></button><button id="lang">◎　EN</button></div></header>
+<main>
+      <div class="intro layer">
+        <div class="eyebrow"><u></u> 01　/　TAKE OFF</div>
+        <h1>AIR<br />LINK<span>.</span></h1>
+        <p>五个站点，一次一条消息。</p>
+        <button id="launch"><span>发起试飞</span><strong>↗</strong></button>
+      </div>
+      <section id="chart" aria-label="折纸飞机">
+        <svg id="radar" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 740" width="960" height="740" role="img" aria-label="AirLink five-station aviation communication network">
+  <defs>
+    <path id="al-ring-top" d="M 174 370 A 306 306 0 1 1 786 370"/>
+    <path id="al-ring-bot" d="M 166 370 A 314 314 0 0 0 794 370"/>
+    <filter id="al-glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="3.5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- Layer 1: Airspace Grid & Compass Rings -->
+  <g id="airspace-grid" fill="none">
+    <path d="M22 48h24 M34 36v24" stroke="#f8f6ee" stroke-opacity="0.30" stroke-width="1.1"/>
+    <path d="M914 48h24 M926 36v24" stroke="#f8f6ee" stroke-opacity="0.30" stroke-width="1.1"/>
+    <path d="M22 692h24 M34 680v24" stroke="#f8f6ee" stroke-opacity="0.30" stroke-width="1.1"/>
+    <path d="M914 692h24 M926 680v24" stroke="#f8f6ee" stroke-opacity="0.30" stroke-width="1.1"/>
+    <path d="M480 32 V708 M44 370 H916" stroke="#f8f6ee" stroke-opacity="0.14" stroke-width="1" stroke-dasharray="9 7 1 7"/>
+    <path d="M120 129 L840 611 M840 129 L120 611" stroke="#f8f6ee" stroke-opacity="0.07" stroke-width="1" stroke-dasharray="4 8"/>
+    <circle cx="480" cy="370" r="292" stroke="#f8f6ee" stroke-opacity="0.24" stroke-width="1"/>
+    <circle cx="480" cy="370" r="224" stroke="#f8f6ee" stroke-opacity="0.17" stroke-width="1" stroke-dasharray="3 6"/>
+    <circle cx="480" cy="370" r="136" stroke="#ffea00" stroke-opacity="0.26" stroke-width="1" stroke-dasharray="6 6"/>
+    <circle cx="480" cy="370" r="74" stroke="#ffea00" stroke-opacity="0.40" stroke-width="1.1"/>
+    <g id="compass-ticks">
+      <line x1="480" y1="90" x2="480" y2="78" stroke="#ffea00" stroke-opacity="0.85" stroke-width="1.5"/>
+      <line x1="505.1" y1="83.6" x2="505.4" y2="79.1" stroke="#f8f6ee" stroke-opacity="0.22" stroke-width="0.8"/>
+      <line x1="529.9" y1="86.9" x2="530.7" y2="82.4" stroke="#f8f6ee" stroke-opacity="0.22" stroke-width="0.8"/>
+      <line x1="553.5" y1="95.7" x2="555.6" y2="87.9" stroke="#f8f6ee" stroke-opacity="0.45" stroke-width="1.0"/>
+      <line x1="578.3" y1="99.8" x2="579.9" y2="95.6" stroke="#f8f6ee" stroke-opacity="0.22" stroke-width="0.8"/>
+      <line x1="601.5" y1="109.4" x2="603.4" y2="105.4" stroke="#f8f6ee" stroke-opacity="0.22" stroke-width="0.8"/>
+      <line x1="622" y1="124" x2="626" y2="117.1" stroke="#f8f6ee" stroke-opacity="0.45" stroke-width="1.0"/>
+      <line x1="644.9" y1="134.5" x2="647.5" y2="130.8" stroke="#f8f6ee" stroke-opacity="0.22" stroke-width="0.8"/>
+      <line x1="664.8" y1="149.8" x2="667.7" y2="146.3" stroke="#f8f6ee" stroke-opacity="0.22" stroke-width="0.8"/>
+      <line x1="680.8" y1="169.2" x2="686.5" y2="163.5" stroke="#f8f6ee" stroke-opacity="0.45" stroke-width="1.0"/>
+      <line x1="700.2" y1="185.2" x2="703.7" y2="182.3" stroke="#f8f6ee" stroke-opacity="0.22" stroke-width="0.8"/>
+      <line x1="715.5" y1="205.1" x2="719.2" y2="202.5" stroke="#f8f6ee" stroke-opacity="0.22" stroke-width="0.8"/>
+      <line x1="726" y1="228" x2="732.9" y2="224" stroke="#f8f6ee" stroke-opacity="0.45" stroke-width="1.0"/>
+      <line x1="740.6" y1="248.5" x2="744.6" y2="246.6" stroke="#f8f6ee" stroke-opacity="0.22" stroke-width="0.8"/>
+      <line x1="750.2" y1="271.7" x2="754.4" y2="270.1" stroke="#f8f6ee" stroke-opacity="0.22" stroke-width="0.8"/>
+      <line x1="754.3" y1="296.5" x2="762.1" y2="294.4" stroke="#f8f6ee" stroke-opacity="0.45" stroke-width="1.0"/>
+      <line x1="763.1" y1="320.1" x2="767.6" y2="319.3" stroke="#f8f6ee" stroke-opacity="0.22" stroke-width="0.8"/>
+      <line x1="766.4" y1="344.9" x2="770.9" y2="344.6" stroke="#f8f6ee" stroke-opacity="0.22" stroke-width="0.8"/>
+      <line x1="760" y1="370" x2="772" y2="370" stroke="#ffea00" stroke-opacity="0.85" stroke-width="1.5"/>
+      <line x1="766.4" y1="395.1" x2="770.9" y2="395.4" stroke="#f8f6ee" stroke-opacity="0.22" stroke-width="0.8"/>
+      <line x1="763.1" y1="419.9" x2="767.6" y2="420.7" stroke="#f8f6ee" stroke-opacity="0.22" stroke-width="0.8"/>
+      <line x1="754.3" y1="443.5" x2="762.1" y2="445.6" stroke="#f8f6ee" stroke-opacity="0.45" stroke-width="1.0"/>
+      <line x1="750.2" y1="468.3" x2="754.4" y2="469.9" stroke="#f8f6ee" stroke-opacity="0.22" stroke-width="0.8"/>
+      <line x1="740.6" y1="491.5" x2="744.6" y2="493.4" stroke="#f8f6ee" stroke-opacity="0.22" stroke-width="0.8"/>
+      <line x1="726" y1="512" x2="732.9" y2="516" stroke="#f8f6ee" stroke-opacity="0.45" stroke-width="1.0"/>
+      <line x1="715.5" y1="534.9" x2="719.2" y2="537.5" stroke="#f8f6ee" stroke-opacity="0.22" stroke-width="0.8"/>
+      <line x1="700.2" y1="554.8" x2="703.7" y2="557.7" stroke="#f8f6ee" stroke-opacity="0.22" stroke-width="0.8"/>
+      <line x1="680.8" y1="570.8" x2="686.5" y2="576.5" stroke="#f8f6ee" stroke-opacity="0.45" stroke-width="1.0"/>
+      <line x1="664.8" y1="590.2" x2="667.7" y2="593.7" stroke="#f8f6ee" stroke-opacity="0.22" stroke-width="0.8"/>
+      <line x1="644.9" y1="605.5" x2="647.5" y2="609.2" stroke="#f8f6ee" stroke-opacity="0.22" stroke-width="0.8"/>
+      <line x1="622" y1="616" x2="626" y2="622.9" stroke="#f8f6ee" stroke-opacity="0.45" stroke-width="1.0"/>
+      <line x1="601.5" y1="630.6" x2="603.4" y2="634.6" stroke="#f8f6ee" stroke-opacity="0.22" stroke-width="0.8"/>
+      <line x1="578.3" y1="640.2" x2="579.9" y2="644.4" stroke="#f8f6ee" stroke-opacity="0.22" stroke-width="0.8"/>
+      <line x1="553.5" y1="644.3" x2="555.6" y2="652.1" stroke="#f8f6ee" stroke-opacity="0.45" stroke-width="1.0"/>
+      <line x1="529.9" y1="653.1" x2="530.7" y2="657.6" stroke="#f8f6ee" stroke-opacity="0.22" stroke-width="0.8"/>
+      <line x1="505.1" y1="656.4" x2="505.4" y2="660.9" stroke="#f8f6ee" stroke-opacity="0.22" stroke-width="0.8"/>
+      <line x1="480" y1="650" x2="480" y2="662" stroke="#ffea00" stroke-opacity="0.85" stroke-width="1.5"/>
+      <line x1="454.9" y1="656.4" x2="454.6" y2="660.9" stroke="#f8f6ee" stroke-opacity="0.22" stroke-width="0.8"/>
+      <line x1="430.1" y1="653.1" x2="429.3" y2="657.6" stroke="#f8f6ee" stroke-opacity="0.22" stroke-width="0.8"/>
+      <line x1="406.5" y1="644.3" x2="404.4" y2="652.1" stroke="#f8f6ee" stroke-opacity="0.45" stroke-width="1.0"/>
+      <line x1="381.7" y1="640.2" x2="380.1" y2="644.4" stroke="#f8f6ee" stroke-opacity="0.22" stroke-width="0.8"/>
+      <line x1="358.5" y1="630.6" x2="356.6" y2="634.6" stroke="#f8f6ee" stroke-opacity="0.22" stroke-width="0.8"/>
+      <line x1="338" y1="616" x2="334" y2="622.9" stroke="#f8f6ee" stroke-opacity="0.45" stroke-width="1.0"/>
+      <line x1="315.1" y1="605.5" x2="312.5" y2="609.2" stroke="#f8f6ee" stroke-opacity="0.22" stroke-width="0.8"/>
+      <line x1="295.2" y1="590.2" x2="292.3" y2="593.7" stroke="#f8f6ee" stroke-opacity="0.22" stroke-width="0.8"/>
+      <line x1="279.2" y1="570.8" x2="273.5" y2="576.5" stroke="#f8f6ee" stroke-opacity="0.45" stroke-width="1.0"/>
+      <line x1="259.8" y1="554.8" x2="256.3" y2="557.7" stroke="#f8f6ee" stroke-opacity="0.22" stroke-width="0.8"/>
+      <line x1="244.5" y1="534.9" x2="240.8" y2="537.5" stroke="#f8f6ee" stroke-opacity="0.22" stroke-width="0.8"/>
+      <line x1="234" y1="512" x2="227.1" y2="516" stroke="#f8f6ee" stroke-opacity="0.45" stroke-width="1.0"/>
+      <line x1="219.4" y1="491.5" x2="215.4" y2="493.4" stroke="#f8f6ee" stroke-opacity="0.22" stroke-width="0.8"/>
+      <line x1="209.8" y1="468.3" x2="205.6" y2="469.9" stroke="#f8f6ee" stroke-opacity="0.22" stroke-width="0.8"/>
+      <line x1="205.7" y1="443.5" x2="197.9" y2="445.6" stroke="#f8f6ee" stroke-opacity="0.45" stroke-width="1.0"/>
+      <line x1="196.9" y1="419.9" x2="192.4" y2="420.7" stroke="#f8f6ee" stroke-opacity="0.22" stroke-width="0.8"/>
+      <line x1="193.6" y1="395.1" x2="189.1" y2="395.4" stroke="#f8f6ee" stroke-opacity="0.22" stroke-width="0.8"/>
+      <line x1="200" y1="370" x2="188" y2="370" stroke="#ffea00" stroke-opacity="0.85" stroke-width="1.5"/>
+      <line x1="193.6" y1="344.9" x2="189.1" y2="344.6" stroke="#f8f6ee" stroke-opacity="0.22" stroke-width="0.8"/>
+      <line x1="196.9" y1="320.1" x2="192.4" y2="319.3" stroke="#f8f6ee" stroke-opacity="0.22" stroke-width="0.8"/>
+      <line x1="205.7" y1="296.5" x2="197.9" y2="294.4" stroke="#f8f6ee" stroke-opacity="0.45" stroke-width="1.0"/>
+      <line x1="209.8" y1="271.7" x2="205.6" y2="270.1" stroke="#f8f6ee" stroke-opacity="0.22" stroke-width="0.8"/>
+      <line x1="219.4" y1="248.5" x2="215.4" y2="246.6" stroke="#f8f6ee" stroke-opacity="0.22" stroke-width="0.8"/>
+      <line x1="234" y1="228" x2="227.1" y2="224" stroke="#f8f6ee" stroke-opacity="0.45" stroke-width="1.0"/>
+      <line x1="244.5" y1="205.1" x2="240.8" y2="202.5" stroke="#f8f6ee" stroke-opacity="0.22" stroke-width="0.8"/>
+      <line x1="259.8" y1="185.2" x2="256.3" y2="182.3" stroke="#f8f6ee" stroke-opacity="0.22" stroke-width="0.8"/>
+      <line x1="279.2" y1="169.2" x2="273.5" y2="163.5" stroke="#f8f6ee" stroke-opacity="0.45" stroke-width="1.0"/>
+      <line x1="295.2" y1="149.8" x2="292.3" y2="146.3" stroke="#f8f6ee" stroke-opacity="0.22" stroke-width="0.8"/>
+      <line x1="315.1" y1="134.5" x2="312.5" y2="130.8" stroke="#f8f6ee" stroke-opacity="0.22" stroke-width="0.8"/>
+      <line x1="338" y1="124" x2="334" y2="117.1" stroke="#f8f6ee" stroke-opacity="0.45" stroke-width="1.0"/>
+      <line x1="358.5" y1="109.4" x2="356.6" y2="105.4" stroke="#f8f6ee" stroke-opacity="0.22" stroke-width="0.8"/>
+      <line x1="381.7" y1="99.8" x2="380.1" y2="95.6" stroke="#f8f6ee" stroke-opacity="0.22" stroke-width="0.8"/>
+      <line x1="406.5" y1="95.7" x2="404.4" y2="87.9" stroke="#f8f6ee" stroke-opacity="0.45" stroke-width="1.0"/>
+      <line x1="430.1" y1="86.9" x2="429.3" y2="82.4" stroke="#f8f6ee" stroke-opacity="0.22" stroke-width="0.8"/>
+      <line x1="454.9" y1="83.6" x2="454.6" y2="79.1" stroke="#f8f6ee" stroke-opacity="0.22" stroke-width="0.8"/>
+    </g>
+  </g>
+
+  <g id="airspace-labels" font-family="'Plex', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace">
+    <text x="480" y="68" text-anchor="middle" fill="#ffea00" fill-opacity="0.72" font-size="10" letter-spacing="2">000°</text>
+    <text x="784" y="363" text-anchor="start" fill="#f8f6ee" fill-opacity="0.48" font-size="10" letter-spacing="1.5">090°</text>
+    <text x="480" y="643" text-anchor="middle" fill="#f8f6ee" fill-opacity="0.48" font-size="10" letter-spacing="2">180°</text>
+    <text x="176" y="363" text-anchor="end" fill="#f8f6ee" fill-opacity="0.48" font-size="10" letter-spacing="1.5">270°</text>
+    <text fill="#f8f6ee" fill-opacity="0.46" font-size="10.5" letter-spacing="2.8" text-anchor="middle"><textPath href="#al-ring-top" startOffset="36%">AIRLINK  ✳  FLIGHT NETWORK</textPath></text>
+    <text fill="#ffea00" fill-opacity="0.52" font-size="10" letter-spacing="2.6" text-anchor="middle"><textPath href="#al-ring-bot" startOffset="50%">05 NODES  ·  MCP RELAY  ·  LOCAL</textPath></text>
+    <text x="58" y="45" fill="#ffea00" fill-opacity="0.78" font-size="10" letter-spacing="1.8">SECTOR 02 // AIRSPACE</text>
+    <text x="58" y="61" fill="#f8f6ee" fill-opacity="0.48" font-size="9.5" letter-spacing="1.4">LOCAL MCP RELAY</text>
+    <text x="902" y="689" text-anchor="end" fill="#f8f6ee" fill-opacity="0.72" font-size="11" letter-spacing="1.8">+  NET. 002</text>
+    <text x="902" y="706" text-anchor="end" fill="#ffea00" fill-opacity="0.68" font-size="9.5" letter-spacing="1.5">05 STATIONS · ACTIVE</text>
+  </g>
+
+  <!-- Layer 2: Perimeter Relay Arcs -->
+  <g id="perimeter-routes" fill="none">
+    <path d="M178 168 C359.2 106 600.8 111 782 168" stroke="#f8f6ee" stroke-opacity="0.22" stroke-width="1.15" stroke-dasharray="4 6"/>
+    <path d="M782 168 C872 289.2 864.8 450.8 782 572" stroke="#f8f6ee" stroke-opacity="0.22" stroke-width="1.15" stroke-dasharray="4 6"/>
+    <path d="M782 572 C600.8 634 359.2 629 178 572" stroke="#f8f6ee" stroke-opacity="0.22" stroke-width="1.15" stroke-dasharray="4 6"/>
+    <path d="M178 572 C88 450.8 95.2 289.2 178 168" stroke="#f8f6ee" stroke-opacity="0.22" stroke-width="1.15" stroke-dasharray="4 6"/>
+    <polygon points="480,119.4 484,123.4 480,127.4 476,123.4" fill="#0b0908" stroke="#ffea00" stroke-width="1.3"/> <polygon points="846.8,366 850.8,370 846.8,374 842.8,370" fill="#0b0908" stroke="#ffea00" stroke-width="1.3"/> <polygon points="480,612.6 484,616.6 480,620.6 476,616.6" fill="#0b0908" stroke="#ffea00" stroke-width="1.3"/> <polygon points="113.2,366 117.2,370 113.2,374 109.2,370" fill="#0b0908" stroke="#ffea00" stroke-width="1.3"/>
+  </g>
+
+  <!-- Layer 3: Primary Hub-Spoke Flight Corridors -->
+  <g id="flight-corridors">
+    <g id="route-antigravity">
+      <path d="M450.1 350 C341.4 347.1 242.2 275.1 195.5 179.7" fill="none" stroke="#ffea00" stroke-opacity="0.16" stroke-width="7.5" stroke-linecap="round"/>
+      <path d="M450.1 350 C341.4 347.1 242.2 275.1 195.5 179.7" fill="none" stroke="#ffea00" stroke-opacity="0.95" stroke-width="2.2" stroke-dasharray="10 7" stroke-linecap="round"/>
+      <path d="M195.5 179.7 C252.9 259 356.3 324.9 450.1 350" fill="none" stroke="#f8f6ee" stroke-opacity="0.38" stroke-width="1.15" stroke-dasharray="3 5"/>
+      <g transform="translate(291.7 294) rotate(-143.8) scale(1)"><polygon points="14,0 -11,-9 -5,0" fill="#f8f6ee"/><polygon points="14,0 -5,0 -11,9" fill="#ffea00"/><polygon points="14,0 -5,0 -7,3" fill="#0b0908" opacity="0.55"/><line x1="14" y1="0" x2="-5" y2="0" stroke="#0b0908" stroke-width="1"/></g>
+      <g transform="translate(309.2 285.2) rotate(33.4)"><path d="M-4 -4 L2 0 L-4 4" fill="none" stroke="#f8f6ee" stroke-opacity="0.72" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></g>
+      <g transform="translate(330.9 344.8)">
+        <rect x="-24" y="-10" width="48" height="20" rx="10" fill="#0b0908" stroke="#ffea00" stroke-opacity="0.62" stroke-width="1"/>
+        <text x="0" y="3.5" text-anchor="middle" fill="#ffea00" font-family="'Plex', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="600" letter-spacing="0.8">FL.01</text>
+      </g>
+    </g>
+    <g id="route-gemini">
+      <path d="M509.9 350 C618.6 347.1 717.8 275.1 764.5 179.7" fill="none" stroke="#ffea00" stroke-opacity="0.16" stroke-width="7.5" stroke-linecap="round"/>
+      <path d="M509.9 350 C618.6 347.1 717.8 275.1 764.5 179.7" fill="none" stroke="#ffea00" stroke-opacity="0.95" stroke-width="2.2" stroke-dasharray="10 7" stroke-linecap="round"/>
+      <path d="M764.5 179.7 C707.1 259 603.7 324.9 509.9 350" fill="none" stroke="#f8f6ee" stroke-opacity="0.38" stroke-width="1.15" stroke-dasharray="3 5"/>
+      <g transform="translate(668.3 294) rotate(-36.2) scale(1)"><polygon points="14,0 -11,-9 -5,0" fill="#f8f6ee"/><polygon points="14,0 -5,0 -11,9" fill="#ffea00"/><polygon points="14,0 -5,0 -7,3" fill="#0b0908" opacity="0.55"/><line x1="14" y1="0" x2="-5" y2="0" stroke="#0b0908" stroke-width="1"/></g>
+      <g transform="translate(650.8 285.2) rotate(146.6)"><path d="M-4 -4 L2 0 L-4 4" fill="none" stroke="#f8f6ee" stroke-opacity="0.72" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></g>
+      <g transform="translate(629.1 344.8)">
+        <rect x="-24" y="-10" width="48" height="20" rx="10" fill="#0b0908" stroke="#ffea00" stroke-opacity="0.62" stroke-width="1"/>
+        <text x="0" y="3.5" text-anchor="middle" fill="#ffea00" font-family="'Plex', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="600" letter-spacing="0.8">FL.02</text>
+      </g>
+    </g>
+    <g id="route-opencode">
+      <path d="M450.1 390 C341.4 392.9 242.2 464.9 195.5 560.3" fill="none" stroke="#ffea00" stroke-opacity="0.16" stroke-width="7.5" stroke-linecap="round"/>
+      <path d="M450.1 390 C341.4 392.9 242.2 464.9 195.5 560.3" fill="none" stroke="#ffea00" stroke-opacity="0.95" stroke-width="2.2" stroke-dasharray="10 7" stroke-linecap="round"/>
+      <path d="M195.5 560.3 C252.9 481 356.3 415.1 450.1 390" fill="none" stroke="#f8f6ee" stroke-opacity="0.38" stroke-width="1.15" stroke-dasharray="3 5"/>
+      <g transform="translate(291.7 446) rotate(143.8) scale(1)"><polygon points="14,0 -11,-9 -5,0" fill="#f8f6ee"/><polygon points="14,0 -5,0 -11,9" fill="#ffea00"/><polygon points="14,0 -5,0 -7,3" fill="#0b0908" opacity="0.55"/><line x1="14" y1="0" x2="-5" y2="0" stroke="#0b0908" stroke-width="1"/></g>
+      <g transform="translate(309.2 454.8) rotate(-33.4)"><path d="M-4 -4 L2 0 L-4 4" fill="none" stroke="#f8f6ee" stroke-opacity="0.72" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></g>
+      <g transform="translate(330.9 395.2)">
+        <rect x="-24" y="-10" width="48" height="20" rx="10" fill="#0b0908" stroke="#ffea00" stroke-opacity="0.62" stroke-width="1"/>
+        <text x="0" y="3.5" text-anchor="middle" fill="#ffea00" font-family="'Plex', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="600" letter-spacing="0.8">FL.03</text>
+      </g>
+    </g>
+    <g id="route-workbuddy">
+      <path d="M509.9 390 C618.6 392.9 717.8 464.9 764.5 560.3" fill="none" stroke="#ffea00" stroke-opacity="0.16" stroke-width="7.5" stroke-linecap="round"/>
+      <path d="M509.9 390 C618.6 392.9 717.8 464.9 764.5 560.3" fill="none" stroke="#ffea00" stroke-opacity="0.95" stroke-width="2.2" stroke-dasharray="10 7" stroke-linecap="round"/>
+      <path d="M764.5 560.3 C707.1 481 603.7 415.1 509.9 390" fill="none" stroke="#f8f6ee" stroke-opacity="0.38" stroke-width="1.15" stroke-dasharray="3 5"/>
+      <g transform="translate(668.3 446) rotate(36.2) scale(1)"><polygon points="14,0 -11,-9 -5,0" fill="#f8f6ee"/><polygon points="14,0 -5,0 -11,9" fill="#ffea00"/><polygon points="14,0 -5,0 -7,3" fill="#0b0908" opacity="0.55"/><line x1="14" y1="0" x2="-5" y2="0" stroke="#0b0908" stroke-width="1"/></g>
+      <g transform="translate(650.8 454.8) rotate(-146.6)"><path d="M-4 -4 L2 0 L-4 4" fill="none" stroke="#f8f6ee" stroke-opacity="0.72" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></g>
+      <g transform="translate(629.1 395.2)">
+        <rect x="-24" y="-10" width="48" height="20" rx="10" fill="#0b0908" stroke="#ffea00" stroke-opacity="0.62" stroke-width="1"/>
+        <text x="0" y="3.5" text-anchor="middle" fill="#ffea00" font-family="'Plex', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="600" letter-spacing="0.8">FL.04</text>
+      </g>
+    </g>
+  </g>
+
+  <!-- Layer 4: Five Station Nodes & Title Badges -->
+  <g id="stations">
+    <g id="station-codex" transform="translate(480 370)">
+      <circle r="48" fill="none" stroke="#ffea00" stroke-opacity="0.58" stroke-width="1.15" stroke-dasharray="4 4"/>
+      <circle r="35" fill="#0b0908" stroke="#ffea00" stroke-width="2.6" filter="url(#al-glow)"/>
+      <circle r="24" fill="none" stroke="#f8f6ee" stroke-opacity="0.48" stroke-width="1"/>
+      <path d="M0 -35 V-28 M0 28 V35 M-35 0 H-28 M28 0 H35" stroke="#ffea00" stroke-width="1.5"/>
+      <polygon points="10.4,6 0,12 -10.4,6 -10.4,-6 -0,-12 10.4,-6" fill="none" stroke="#ffea00" stroke-width="1.6"/>
+      <polygon points="0,-6.5 6.5,0 0,6.5 -6.5,0" fill="#ffea00"/>
+      <circle r="2.6" fill="#0b0908"/>
+      <circle r="1.2" fill="#f8f6ee"/>
+      <rect x="-36" y="-71" width="72" height="20" rx="10" fill="#ffea00"/>
+      <text x="0" y="-57.5" text-anchor="middle" fill="#0b0908" font-family="'Plex', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700" letter-spacing="1.2">HUB · 00</text>
+      <rect x="-82" y="54" width="164" height="48" rx="8" fill="#0b0908" stroke="#ffea00" stroke-width="1.3"/>
+      <path d="M-74 54 H-76.5 V102 H-74 A8 8 0 0 1 -82 94 V62 A8 8 0 0 1 -74 54 Z" fill="#ffea00"/>
+      <text x="2" y="76" text-anchor="middle" fill="#ffea00" font-family="'Space', 'Space Grotesk', 'PingFang SC', -apple-system, sans-serif" font-size="21" font-weight="700" letter-spacing="-0.3">Codex</text>
+      <text x="2" y="92" text-anchor="middle" fill="#f8f6ee" fill-opacity="0.78" font-family="'Plex', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" letter-spacing="1.4">CDX · CENTRAL HUB</text>
+    </g>
+    <g id="station-antigravity" transform="translate(178 168)">
+      <circle r="27" fill="none" stroke="#ffea00" stroke-opacity="0.55" stroke-width="1.1" stroke-dasharray="4 4"/>
+      <circle r="18" fill="#0b0908" stroke="#f8f6ee" stroke-opacity="0.92" stroke-width="2"/>
+      <path d="M-18 0 H-12 M12 0 H18 M0 -18 V-12 M0 12 V18" stroke="#f8f6ee" stroke-opacity="0.5" stroke-width="1"/>
+      <circle r="5.5" fill="#ffea00"/>
+      <circle r="2.2" fill="#0b0908"/>
+      <line x1="0" y1="-27" x2="0" y2="-37" stroke="#ffea00" stroke-opacity="0.65" stroke-width="1.1"/>
+      <g transform="translate(0 -60)">
+        <rect x="-84" y="-23" width="168" height="46" rx="6" fill="#0b0908" stroke="#f8f6ee" stroke-opacity="0.34" stroke-width="1.1"/>
+        <path d="M-78 -23 H-79.5 V23 H-78 A6 6 0 0 1 -84 17 V-17 A6 6 0 0 1 -78 -23 Z" fill="#ffea00"/>
+        <text x="-70" y="-6" fill="#ffea00" font-family="'Plex', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="600" letter-spacing="1.2">STA 01 · AGY</text>
+        <text x="-70" y="13" fill="#f8f6ee" font-family="'Space', 'Space Grotesk', 'PingFang SC', -apple-system, sans-serif" font-size="18.5" font-weight="700" letter-spacing="-0.2">Antigravity</text>
+        <circle cx="67" cy="0" r="2.2" fill="#ffea00"/>
+        <circle cx="59" cy="0" r="2.2" fill="#f8f6ee" fill-opacity="0.35"/>
+      </g>
+    </g>
+    <g id="station-gemini" transform="translate(782 168)">
+      <circle r="27" fill="none" stroke="#ffea00" stroke-opacity="0.55" stroke-width="1.1" stroke-dasharray="4 4"/>
+      <circle r="18" fill="#0b0908" stroke="#f8f6ee" stroke-opacity="0.92" stroke-width="2"/>
+      <path d="M-18 0 H-12 M12 0 H18 M0 -18 V-12 M0 12 V18" stroke="#f8f6ee" stroke-opacity="0.5" stroke-width="1"/>
+      <circle r="5.5" fill="#ffea00"/>
+      <circle r="2.2" fill="#0b0908"/>
+      <line x1="0" y1="-27" x2="0" y2="-37" stroke="#ffea00" stroke-opacity="0.65" stroke-width="1.1"/>
+      <g transform="translate(0 -60)">
+        <rect x="-84" y="-23" width="168" height="46" rx="6" fill="#0b0908" stroke="#f8f6ee" stroke-opacity="0.34" stroke-width="1.1"/>
+        <path d="M-78 -23 H-79.5 V23 H-78 A6 6 0 0 1 -84 17 V-17 A6 6 0 0 1 -78 -23 Z" fill="#ffea00"/>
+        <text x="-70" y="-6" fill="#ffea00" font-family="'Plex', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="600" letter-spacing="1.2">STA 02 · GMN</text>
+        <text x="-70" y="13" fill="#f8f6ee" font-family="'Space', 'Space Grotesk', 'PingFang SC', -apple-system, sans-serif" font-size="18.5" font-weight="700" letter-spacing="-0.2">Gemini</text>
+        <circle cx="67" cy="0" r="2.2" fill="#ffea00"/>
+        <circle cx="59" cy="0" r="2.2" fill="#f8f6ee" fill-opacity="0.35"/>
+      </g>
+    </g>
+    <g id="station-opencode" transform="translate(178 572)">
+      <circle r="27" fill="none" stroke="#ffea00" stroke-opacity="0.55" stroke-width="1.1" stroke-dasharray="4 4"/>
+      <circle r="18" fill="#0b0908" stroke="#f8f6ee" stroke-opacity="0.92" stroke-width="2"/>
+      <path d="M-18 0 H-12 M12 0 H18 M0 -18 V-12 M0 12 V18" stroke="#f8f6ee" stroke-opacity="0.5" stroke-width="1"/>
+      <circle r="5.5" fill="#ffea00"/>
+      <circle r="2.2" fill="#0b0908"/>
+      <line x1="0" y1="27" x2="0" y2="37" stroke="#ffea00" stroke-opacity="0.65" stroke-width="1.1"/>
+      <g transform="translate(0 60)">
+        <rect x="-84" y="-23" width="168" height="46" rx="6" fill="#0b0908" stroke="#f8f6ee" stroke-opacity="0.34" stroke-width="1.1"/>
+        <path d="M-78 -23 H-79.5 V23 H-78 A6 6 0 0 1 -84 17 V-17 A6 6 0 0 1 -78 -23 Z" fill="#ffea00"/>
+        <text x="-70" y="-6" fill="#ffea00" font-family="'Plex', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="600" letter-spacing="1.2">STA 03 · OPC</text>
+        <text x="-70" y="13" fill="#f8f6ee" font-family="'Space', 'Space Grotesk', 'PingFang SC', -apple-system, sans-serif" font-size="18.5" font-weight="700" letter-spacing="-0.2">OpenCode</text>
+        <circle cx="67" cy="0" r="2.2" fill="#ffea00"/>
+        <circle cx="59" cy="0" r="2.2" fill="#f8f6ee" fill-opacity="0.35"/>
+      </g>
+    </g>
+    <g id="station-workbuddy" transform="translate(782 572)">
+      <circle r="27" fill="none" stroke="#ffea00" stroke-opacity="0.55" stroke-width="1.1" stroke-dasharray="4 4"/>
+      <circle r="18" fill="#0b0908" stroke="#f8f6ee" stroke-opacity="0.92" stroke-width="2"/>
+      <path d="M-18 0 H-12 M12 0 H18 M0 -18 V-12 M0 12 V18" stroke="#f8f6ee" stroke-opacity="0.5" stroke-width="1"/>
+      <circle r="5.5" fill="#ffea00"/>
+      <circle r="2.2" fill="#0b0908"/>
+      <line x1="0" y1="27" x2="0" y2="37" stroke="#ffea00" stroke-opacity="0.65" stroke-width="1.1"/>
+      <g transform="translate(0 60)">
+        <rect x="-84" y="-23" width="168" height="46" rx="6" fill="#0b0908" stroke="#f8f6ee" stroke-opacity="0.34" stroke-width="1.1"/>
+        <path d="M-78 -23 H-79.5 V23 H-78 A6 6 0 0 1 -84 17 V-17 A6 6 0 0 1 -78 -23 Z" fill="#ffea00"/>
+        <text x="-70" y="-6" fill="#ffea00" font-family="'Plex', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="600" letter-spacing="1.2">STA 04 · WKB</text>
+        <text x="-70" y="13" fill="#f8f6ee" font-family="'Space', 'Space Grotesk', 'PingFang SC', -apple-system, sans-serif" font-size="18.5" font-weight="700" letter-spacing="-0.2">WorkBuddy</text>
+        <circle cx="67" cy="0" r="2.2" fill="#ffea00"/>
+        <circle cx="59" cy="0" r="2.2" fill="#f8f6ee" fill-opacity="0.35"/>
+      </g>
+    </g>
+  </g>
+</svg>
+<svg viewBox="0 0 960 740" id="scene" aria-hidden="true">
+          <defs>
+            <pattern id="dots" width="4" height="4" patternUnits="userSpaceOnUse">
+              <circle r="1" cx="2" cy="2" fill="#080705" />
+            </pattern>
+            <linearGradient id="lit" x2=".45" y2="1">
+              <stop stop-color="#fff" />
+              <stop offset="1" stop-color="#dddace" />
+            </linearGradient>
+            <linearGradient id="lit2" x2="1" y2=".7">
+              <stop stop-color="#c9c6bc" />
+              <stop offset=".47" stop-color="#f8f6ee" />
+              <stop offset="1" stop-color="#fff" />
+            </linearGradient>
+            <linearGradient id="dark" x2=".8" y2=".7">
+              <stop stop-color="#373632" />
+              <stop offset="1" stop-color="#090807" />
+            </linearGradient>
+            <linearGradient id="dark2" x2="1" y2=".2">
+              <stop stop-color="#111" />
+              <stop offset="1" stop-color="#40403c" />
+            </linearGradient>
+            <filter id="grain">
+              <feTurbulence baseFrequency=".69" numOctaves="3" stitchTiles="stitch" />
+            </filter>
+            <clipPath id="cut"><path d="M0 0H800L0 280Z" /></clipPath>
+            <path id="round" d="M 176 370 A314 314 0 1 1 804 370 A314 314 0 1 1 176 370" />
+          </defs>
+          <g fill="none" stroke="currentColor" stroke-width="1">
+            <g opacity=".24">
+              <circle cx="490" cy="370" r="294" />
+              <circle cx="490" cy="370" r="226" stroke-dasharray="3 6" />
+              <path d="M490 8V732M50 370H923" stroke-dasharray="9 7 1 7" />
+              <path
+                d="M18 74h30m-15 -15v30M907 74h30m-15 -15v30M18 663h30m-15 -15v30M907 663h30m-15 -15v30"
+              />
+            </g>
+            <g id="ticks"></g>
+            <path
+              class="rail"
+              d="M-110 693C76 749 292 468 126 476C-25 484 145 733 424 377"
+              stroke-width="2.5"
+              stroke-dasharray="10 9"
+            />
+          </g>
+          <g fill="currentColor" font-family="Plex" font-size="15">
+            <text letter-spacing="3">
+              <textPath href="#round" startOffset="4%">AIRLINK　✳　FLIGHT SYSTEM　/　01</textPath>
+            </text>
+            <text x="741" y="607">+ FL. 001</text>
+            <text x="741" y="631" opacity=".65">　 05 NODES</text>
+          </g>
+          <g id="plane"></g>
+        </svg>
+      </section>
+    
+<article id="network" class="layer">
+<div class="copy"><div class="eyebrow"><u></u> 02　/　AIRSPACE</div>
+<h2>LINK<span>.</span><br>UP<span>.</span></h2>
+<div id="route"></div><div class="desc" id="signal" aria-live="polite"></div>
+<button class="pill" data-go="2" data-t="打开对话　↗|Open chat　↗"></button></div>
+</article>
+<article id="chat" class="layer">
+<div class="copy"><div class="eyebrow"><u></u> 03　/　DISPATCH</div>
+<h2>SEND<br>IT<span>.</span></h2>
+<div class="desc" data-t="选一个收件人，写下一条消息。|Choose a recipient and write one message."></div>
+<button class="pill" data-go="3" data-t="查看投递　↗|Delivery　↗"></button></div>
+<div class="window">
+<div class="bar"><b><span id="sender"></span> →</b><span><select id="to" aria-label="Recipient"></select></span></div>
+<div id="log" aria-live="polite"></div>
+<div id="prompts"></div>
+<form><input id="text" maxlength="120" autocomplete="off" aria-label="Message"><button aria-label="Send">➤</button></form>
+</div></article>
+<article id="ops" class="layer"></article>
+<article id="review" class="layer">
+<div class="copy"><div class="eyebrow"><u></u> 05　/　INSPECTION</div>
+<h2>CHECK<span>.</span></h2>
+<div class="brief"></div>
+<div id="tabs"></div>
+<button class="pill" id="approve" data-t="确认并交付　↗|Approve & deliver　↗"></button>
+</div><div class="sheet"><div class="bar"><b id="author"></b><span id="ref"></span></div>
+<div id="art"></div><h3 id="item"></h3><div id="note"></div></div></article>
+<article id="finish" class="layer">
+<div class="copy"><div class="eyebrow"><u></u> 06　/　ARRIVALS</div>
+<h2>DELI<br>VERED<span>.</span></h2>
+<div class="actions"><button class="pill" id="save" data-t="保存交付单　↓|Save report　↓"></button><button id="reset" data-t="重新演示　↺|Replay　↺"></button></div></div>
+<div id="ticket"><div class="bar"><b>/// AIRLINK</b>AL–006　✈</div>
+<div class="ticketBody"><small>FROM　　　　　 TO</small><h3>Codex　→　Antigravity</h3><div class="brief"></div><div id="manifest"></div><div id="stamp"></div></div>
+<div class="stub"><div></div><span data-t="01 条消息　/　01 条回复|01 MESSAGE　/　01 REPLY"></span></div></div>
+</article></main>
+<footer><button id="prev" aria-label="Previous">↑</button><nav></nav><div id="status"><u></u><span>待命</span></div><label
+        ><span>折叠</span
+        ><input type="range" id="fold" min="0" max="100" value="100" aria-label="折叠进度" /><output
+          >100%</output
+        ></label
+      >
+    
+<button id="next"></button></footer>
+</div></div>
+<script src="flight.js?v=relay7"></script><script src="relay.js?v=relay7"></script><script src="deck.js?v=relay7"></script></body></html>
