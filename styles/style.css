@@ -205,6 +205,9 @@ h1 {
     sans-serif;
   letter-spacing: -0.04em;
 }
+.role b {
+  font-weight: inherit;
+}
 .role span {
   display: inline-block;
   width: 0.45em;
