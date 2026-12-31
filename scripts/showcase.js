@@ -129,7 +129,7 @@
   const total = serial(entries.length);
   one(".index-count").textContent = "01 — " + total;
   const media = (entry, ext) =>
-    assets + entry.file + "." + ext + "?v=relay7";
+    assets + entry.file + "." + ext + ((entry.page || ["site", "teaser"].includes(entry.file)) ? "?v=folio3" : "?v=relay7");
   const reel = {
     name: "Workspace / 00:19",
     file: "teaser",
@@ -179,7 +179,8 @@
   let frame, returnPoint;
   function describePage(entry) {
     creativeName.textContent = frame.title = entry.name;
-    standalone.href = "projects/" + entry.page;
+    standalone.href = "projects/" + entry.page +
+      (entry.file === "after-hours" && language() ? "?lang=en" : "");
   }
   creative.showProject = (source, entry) => {
     returnPoint = { source, y: window.scrollY };
@@ -345,6 +346,7 @@
     const row = document.createElement("button");
     row.type = "button";
     row.className = "entry";
+    if (!entry.page && !details[entry.file]) row.id = entry.file;
     row.innerHTML =
       "<span>" +
       number +
@@ -397,6 +399,15 @@
       });
     }),
   );
+  // Direct links to film-only entries, including the team project on the resume.
+  function openFilmFromHash() {
+    const source = document.getElementById(location.hash.slice(1));
+    if (!source?.matches(".rows .entry") || viewer.open) return;
+    source.scrollIntoView({ block: "center", behavior: "instant" });
+    source.click();
+  }
+  addEventListener("hashchange", openFilmFromHash);
+  addEventListener("load", () => requestAnimationFrame(openFilmFromHash), { once: true });
   const passage = one(".passage"),
     dock = one(".dock"),
     camera = one(".camera"),

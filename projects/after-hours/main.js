@@ -186,7 +186,7 @@
     tracks: Array(5).fill(false), playing: false, beat: 0, playPause: missingAudio
   };
 
-  let lang = "zh";
+  let lang = qs.get("lang") === "en" ? "en" : "zh";
   let active = -1;
   let showPins = true;
   let isFallback = false;
@@ -359,6 +359,10 @@
     $("#dialog-title").textContent = c.dialogTitle;
     $("#guide-label").textContent = c.guide;
     $("#lang").textContent = c.langBtn;
+    $("#brand-name").textContent = lang === "zh" ? "李东晓" : "Li Dongxiao";
+    const home = $("[data-portfolio-home]");
+    home.textContent = lang === "zh" ? "← 作品目录" : "← Portfolio";
+    home.href = home.href.split(/[?#]/)[0] + (lang === "zh" ? "" : "?lang=en") + "#catalog";
     $("#fb-label").textContent = c.fbLabel;
     $("#retry-3d").textContent = c.retry3d;
     $("#loading-label").textContent = c.loading;

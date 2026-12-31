@@ -441,7 +441,7 @@
     }
     photo.toBlob((blob) => {
       const link = document.createElement("a");
-      link.download = "Vincent-FORM-" + inkNames[ink] + ".png";
+      link.download = "李东晓-FORM-" + inkNames[ink] + ".png";
       link.href = URL.createObjectURL(blob);
       link.click();
       setTimeout(() => URL.revokeObjectURL(link.href), 5000);

@@ -1,49 +1,36 @@
-# 李东晓 — 个人作品集
+# 李东晓 · 个人作品集
 
-🌐 **在线演示（Netlify）**：[https://lidongxiao-portfolio.netlify.app](https://lidongxiao-portfolio.netlify.app)
+[主页](https://lidongxiao-portfolio.netlify.app/) · [作品目录](https://lidongxiao-portfolio.netlify.app/#catalog) · [中文简历](https://lidongxiao-portfolio.netlify.app/resume.html) · [English résumé](https://lidongxiao-portfolio.netlify.app/resume.html?lang=en)
 
-零构建、纯原生、可离线打开的完整个人作品集与全部独立交互作品合集。打开根目录 `index.html` 即可浏览 **李东晓个人主页**，并通过目录/演示预览进入 **FloatingIsland**、**GAIA**、**AirLink** 与 **Creative Universe（6 件互动作品）**。
+我在厦门寻找 AI 实习机会，关注 AI 产品与应用开发。这个站点收录了产品原型、团队项目和六件创意编程作品。
 
-## 目录结构
+## 浏览作品
 
-```text
-Vincent-Portfolio/
-├── index.html                  # 主页（完整个人作品集，含 FloatingIsland / GAIA 内嵌体验）
-├── resume.html                 # 独立简历页
-├── README.md                   # 交接与部署说明
-├── styles/                     # 主页样式表（9 个 CSS 文件）
-├── scripts/                    # 主页脚本（9 个 JS 文件）
-├── assets/                     # 主页字体、图标、WebP 图片及 12 支作品预览视频
-└── projects/                   # 全部 7 个独立交互子项目（各自独立目录）
-    ├── embed.js                # iframe 通讯桥（ESC 关闭、标题同步、← Portfolio 返回）
-    ├── fonts/                  # Creative Universe 共享本地字体与授权
-    ├── airlink/                # AirLink 多智能体纸飞机通信演示（已采用修复版 replayRelay）
-    ├── unfolded/               # 01 Unfolded — 折纸环面 & 动态排版海报
-    ├── experiments/            # 02 Experiments — 四幕物理与流体实验室
-    ├── after-hours/            # 03 After Hours · Snowlight — 3D 圣诞音乐小屋
-    │   └── assets/holiday-room.png
-    ├── the-long-way/           # 04 The Long Way — 复古美式公路旅行
-    ├── beyond-the-frame/       # 05 Beyond the Frame — 3D 网页剖面与液态铬三叶结
-    └── portal/                 # 06 Portal — 镜湖五门空间画廊
+从 Work 卡片或 INDEX 目录点选作品，先播放预览。有交互页面的作品可再点画面或「进入项目」。返回按钮和 Esc 可退出。页面内的智能体通信、审批与系统指标均为演示。
+
+| 编号 | 入口 | 内容 |
+| --- | --- | --- |
+| 01 | [FloatingIsland](https://lidongxiao-portfolio.netlify.app/#island) | macOS 浮窗交互演示 |
+| 02 | [GAIA](https://lidongxiao-portfolio.netlify.app/#gaia) | 九个子系统的协作原型，开发中 |
+| 03 | [AirLink](projects/airlink/index.html) | 模拟单条消息收发与回执 |
+| 04 | [屿智协同](https://lidongxiao-portfolio.netlify.app/#yuzhi) | 团队项目的攻防推演录像 |
+| 05 | [ArrayCockpit](https://lidongxiao-portfolio.netlify.app/#array) | 存储阵列管理演示录像 |
+| 06 | [V / Workspace](https://lidongxiao-portfolio.netlify.app/#site) | 个人网站的交互录像 |
+| 07 | [Unfolded](projects/unfolded/index.html) | 折纸和动态海报 |
+| 08 | [Experiments](projects/experiments/index.html) | 四组物理交互实验 |
+| 09 | [After Hours](projects/after-hours/index.html) | 五声部圣诞音乐工作室 |
+| 10 | [The Long Way](projects/the-long-way/index.html) | 交互驾驶和公路明信片 |
+| 11 | [Beyond the Frame](projects/beyond-the-frame/index.html) | 拆解、调整和导出海报 |
+| 12 | [Portal](projects/portal/index.html) | 五扇门通往前五件创意作品 |
+
+## 本地运行
+
+完整下载后直接打开 `index.html`，或在仓库根目录运行以下命令，再访问 [本地主页](http://127.0.0.1:8766/)。
+
+```sh
+python3 -m http.server 8766 --bind 127.0.0.1
 ```
 
-## 快速打开与部署
+无需构建。主页依赖 `styles/`、`scripts/` 和 `assets/`。七个子站放在 `projects/`，共享字体、嵌入通信脚本和部分绘图代码，请保留相对目录结构。独立子仓库另带所需的共享资源。
 
-- **本地静态服务（推荐，体验最完整）**：
-  ```bash
-  cd Vincent-Portfolio
-  python3 -m http.server 8766
-  ```
-  浏览器打开 `http://127.0.0.1:8766/`。
-- **本地直开**：也可直接双击根目录 `index.html`（`file://` 同样支持主页及子项目内嵌桥接）。
-- **线上部署（Netlify / GitHub Pages / Vercel）**：
-  - 仓库已内置 `netlify.toml`，直接执行 `netlify deploy --prod --dir=.`（或连接 GitHub 仓库 `https://github.com/LdxLmx` 自动发布），无需 `npm install` 或任何构建步骤。
-  - 同样可直接推送到 GitHub Pages / Vercel / Cloudflare Pages。
-- **GitHub 主页**：[https://github.com/LdxLmx](https://github.com/LdxLmx)
-
-## 交接要点
-
-- **AirLink 最新版整合**：已使用修复后的 `airlink/`（导出 `window.replayRelay` 并修复文案），移除冗余 `airlink-live/`、`hud.css`、`hud-view.js` 与测试脚本。
-- **全站双向导航闭环**：所有 7 个独立子项目既可从主页弹窗进入，也可通过 URL 独立访问；右上角 `Index` / `目录` 均已打通 **`← Portfolio`**（内嵌时平滑关闭弹窗，独立打开时跳回主页 `#catalog`）以及 `01`–`06` 互跳（返回 Portal 时自动聚焦对应 `#1`–`#5` 拱门）。
-- **资源归档规范**：原 `after-hours/previews/holiday-room.png` 已移入 `projects/after-hours/assets/holiday-room.png`；所有开发期 `previews/`、`backups/`、`test.html` 与 `.DS_Store` 已剔除。
-- **公开发布前提醒**：确认 [resume.html](resume.html) 与 [projects/unfolded/index.html](projects/unfolded/index.html) 中的联系邮箱（`1678234603@qq.com`）是否为你要公开的地址。
+打开 `resume.html` 后可切换语言。选择打印，纸张设为 A4 纵向，缩放 100%，关闭浏览器页眉和页脚。导出的 PDF 使用公网链接，本地网页使用相对链接。

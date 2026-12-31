@@ -227,7 +227,7 @@
       if (!blob) return;
       const a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
-      a.download = "Vincent-" + scenes[active][0] + ".png";
+      a.download = "李东晓-" + scenes[active][0] + ".png";
       a.click();
       setTimeout(() => URL.revokeObjectURL(a.href), 5000);
     });

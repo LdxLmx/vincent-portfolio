@@ -38,7 +38,7 @@ const nav = title.map((n, i) => {
 });
 function exit() {
   if (embedded) parent.postMessage("airlink-close", "*");
-  else location.href = "../../index.html#catalog";
+  else location.href = "../../index.html" + (en ? "?lang=en" : "") + "#catalog";
 }
 $("#exit").onclick = exit;
 $("#prev").onclick = () => go(page - 1);
