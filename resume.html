@@ -6,274 +6,356 @@
     <title>李东晓 · AI 产品工程师</title>
     <link rel="icon" href="assets/v.svg" />
     <link rel="stylesheet" href="styles/style.css" />
-    <style>
-      body {
-        background: #181716;
-        font:
-          400 1.55rem/1.65 "PingFang SC",
-          Arial,
-          sans-serif;
-      }
-      .controls-resume,
-      main {
-        max-width: 85rem;
-        margin: auto;
-      }
-      .controls-resume {
-        display: flex;
-        align-items: center;
-        gap: 2rem;
-        padding: 2rem;
-        font:
-          1.4rem Plex,
-          sans-serif;
-      }
-      .controls-resume a {
-        margin-right: auto;
-      }
-      .controls-resume button:last-child {
-        background: var(--yellow);
-        color: var(--ink);
-        padding: 1rem 1.5rem;
-      }
-      main {
-        background: #fffef8;
-        color: var(--ink);
-        border-top: 1.2rem solid var(--yellow);
-        padding: clamp(2rem, 5vw, 5.5rem);
-      }
-      .head {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: space-between;
-        align-items: end;
-        gap: 1.5rem;
-      }
-      .head h1 {
-        color: var(--ink);
-        font: 400 clamp(6rem, 12vw, 9rem)/1 Anton;
-        margin: 0;
-        letter-spacing: -0.02em;
-        display: flex;
-        flex-wrap: wrap;
-        align-items: baseline;
-        gap: 0.25em;
-      }
-      .head h1 .cn-name {
-        font: 600 clamp(2.4rem, 4.2vw, 3.8rem)/1 "PingFang SC", Space, sans-serif;
-        letter-spacing: 0.08em;
-        color: var(--ink);
-      }
-      .head a {
-        font: 1.55rem Plex;
-        text-decoration: underline;
-        text-underline-offset: 0.4rem;
-      }
-      .head strong {
-        display: block;
-        margin-top: 0.9rem;
-        font-size: 1.8rem;
-      }
-      .section {
-        margin-top: 2.4rem;
-        border-top: 2px solid;
-        padding-top: 0.9rem;
-      }
-      .section h2 {
-        font:
-          600 1.65rem/1.5 Plex,
-          sans-serif;
-        margin: 0 0 1rem;
-        letter-spacing: 0.01em;
-      }
-      h3 {
-        font:
-          600 2rem/1.3 Space,
-          "PingFang SC",
-          sans-serif;
-        margin-bottom: 0.5rem;
-      }
-      h3:not(:first-of-type) {
-        margin-top: 1.5rem;
-      }
-      p {
-        color: #292929;
-      }
-      @page {
-        size: A4;
-        margin: 14mm;
-      }
-      @media print {
-        body,
-        main {
-          background: white;
-          color: black;
-          font-size: 10.5pt;
-          line-height: 1.5;
-        }
-        .head h1 {
-          font-size: 49pt;
-        }
-        .head h1 .cn-name {
-          font-size: 20pt;
-        }
-        .controls-resume {
-          display: none;
-        }
-        main {
-          border: 0;
-          padding: 0;
-        }
-        .section {
-          margin-top: 1.6rem;
-        }
-        h3 {
-          font-size: 1.7rem;
-        }
-        h3:not(:first-of-type) {
-          margin-top: 1rem;
-        }
-      }
-      @media (max-width: 440px) {
-        .controls-resume {
-          gap: 1.2rem;
-          font-size: 1.2rem;
-          padding: 1.6rem 1rem;
-        }
-      }
-    </style>
+    <link rel="stylesheet" href="styles/resume.css" />
   </head>
   <body>
-    <div class="controls-resume">
-      <a href="index.html#contact" data-en="← Portfolio">← 返回主页</a>
-      <button type="button" id="lang">EN</button>
-      <button type="button" id="print" data-en="Print / Save PDF">
-        打印 / 存为 PDF
-      </button>
-    </div>
-    <main>
-      <div class="head">
-        <div>
-          <h1>VINCENT.<span class="cn-name" data-en="LI DONGXIAO">李东晓</span></h1>
-          <strong data-en="AI Product Engineer / Full-stack Developer"
-            >AI 产品工程师 / 全栈开发</strong
+    <header class="cv-bar">
+      <div class="cv-bar-inner">
+        <a class="cv-back" href="index.html#contact">
+          <img src="assets/v.svg" alt="V" />
+          <span data-en="← Back to Portfolio">← 返回主页</span>
+        </a>
+        <button type="button" class="cv-bar-btn" id="lang">EN</button>
+        <button type="button" class="cv-bar-btn cv-bar-btn--primary" id="print" data-en="Print / Save PDF ↓">
+          打印 / 存为 PDF ↓
+        </button>
+      </div>
+    </header>
+
+    <main class="cv-sheet">
+      <!-- Masthead -->
+      <section class="cv-hero">
+        <div class="cv-hero-top">
+          <span class="cv-eyebrow"><i class="slashes"></i><span data-en="CURRICULUM VITAE · 2027">个人简历 · 2027</span></span>
+          <span data-en="OPEN FOR INTERNSHIP · XIAMEN">求职意向：实习 · 厦门</span>
+        </div>
+
+        <div class="cv-hero-main">
+          <div class="cv-name-wrap">
+            <h1>VINCENT.<span class="cn-name" data-en="LI DONGXIAO">李东晓</span></h1>
+            <p class="cv-role" data-en="AI Product Engineer · AI Product Manager · Full-Stack & Swift">
+              AI 产品工程师 · AI 产品经理 · 全栈与 Swift 开发
+            </p>
+          </div>
+          <p
+            class="cv-summary"
+            data-en="CS senior who bridges product discovery and shipping code. I turn fuzzy ideas into interactive prototypes, validate edge cases with AI-native multi-agent workflows, and deploy polished web and native apps independently."
           >
+            计算机科班出身的产品型开发者。习惯从真实痛点出发，快速用 AI 与代码做出可交互原型并完成验证上线，兼具跨部门沟通推进与端到端工程交付能力。
+          </p>
         </div>
-        <div>
-          <p data-en="Xiamen, China">中国 · 厦门</p>
-          <a href="mailto:1678234603@qq.com">1678234603@qq.com</a>
-          <br /><a href="https://github.com/LdxLmx" target="_blank" rel="noopener noreferrer">github.com/LdxLmx</a>
+
+        <div class="cv-contact">
+          <div class="cv-contact-item">
+            <small data-en="LOCATION">所在城市</small>
+            <span data-en="Xiamen, China">中国 · 厦门</span>
+          </div>
+          <a class="cv-contact-item" href="mailto:1678234603@qq.com">
+            <small data-en="EMAIL">电子邮箱</small>
+            <span>1678234603@qq.com</span>
+          </a>
+          <a class="cv-contact-item" href="https://github.com/LdxLmx" target="_blank" rel="noopener noreferrer">
+            <small>GITHUB</small>
+            <span>github.com/LdxLmx ↗</span>
+          </a>
+          <a class="cv-contact-item" href="https://lidongxiao-portfolio.netlify.app" target="_blank" rel="noopener noreferrer">
+            <small data-en="PORTFOLIO">在线作品集</small>
+            <span>lidongxiao-portfolio.netlify.app ↗</span>
+          </a>
         </div>
+      </section>
+
+      <!-- 3-Pillar Capability Strip -->
+      <section class="cv-pillars" aria-label="核心优势">
+        <div class="cv-pillar">
+          <span class="cv-pillar-num">01</span>
+          <h3 data-en="Product & Rapid Prototyping">产品拆解与原型验证</h3>
+          <p data-en="Focus on user friction, AI failure boundaries, and MVP scope—shipping clickable demos before heavy engineering.">
+            聚焦用户卡点、AI 边界兜底与 MVP 范围，先做出可点原型再推进研发。
+          </p>
+        </div>
+        <div class="cv-pillar">
+          <span class="cv-pillar-num">02</span>
+          <h3 data-en="Full-Stack & Native Delivery">全栈与原生独立交付</h3>
+          <p data-en="Strong visual taste plus hands-on Web, SwiftUI, Canvas/WebGL, and Web Audio implementation with offline resilience.">
+            兼具视觉审美与工程落地，独立打通前端交互、Swift 原生与线上部署。
+          </p>
+        </div>
+        <div class="cv-pillar">
+          <span class="cv-pillar-num">03</span>
+          <h3 data-en="AI-Native Multi-Agent Flow">AI-Native 多智能体实践</h3>
+          <p data-en="Hands-on orchestration of local models (oMLX) and cloud agents (Codex, Antigravity, MCP) with explicit contracts.">
+            实战搭建本地模型（oMLX）与云端 Agent（MCP）协作流，重视接口契约与降级容错。
+          </p>
+        </div>
+      </section>
+
+      <!-- 2-Column Editorial Grid -->
+      <div class="cv-grid">
+        <!-- Left Column: Projects -->
+        <section class="cv-col-main">
+          <div class="cv-sec-head">
+            <h2 data-en="01 / Selected Projects">01 / 核心项目与落地作品</h2>
+            <span data-en="5 Projects · Live & Code">5 个代表项目 · 可体验</span>
+          </div>
+
+          <article class="proj">
+            <div class="proj-head">
+              <div class="proj-title">
+                <span class="proj-idx">01</span>
+                <h3 data-en="GAIA · Local-First Multi-Agent Desktop Workbench">
+                  GAIA · 端云协同多智能体桌面工作台
+                </h3>
+              </div>
+              <span class="proj-badge" data-en="Lead · WIP">个人主导 · 开发中</span>
+            </div>
+            <ul class="proj-list">
+              <li data-en="Product design: Built a unified voice capsule and workbench paradigm so multi-agent task routing, progress visibility, and human-in-the-loop approvals stay transparent instead of black-box.">
+                <b>产品设计：</b>针对多 Agent 执行不透明与上下文混乱痛点，设计顶部语音胶囊、工作空间与人工确认门禁，让任务路由与进度清晰可控。
+              </li>
+              <li data-en="Implementation: Runs local inference via oMLX on Mac Studio alongside cloud APIs; designed a 9-subsystem orchestration prototype and desktop interaction demo.">
+                <b>工程实践：</b>基于 Mac Studio + oMLX 运行本地模型并与云端 API 协同，完成 9 大子系统协作流程与桌面端交互原型推演。
+              </li>
+            </ul>
+            <div class="proj-foot">
+              <div class="tags">
+                <span>oMLX</span><span>Multi-Agent</span><span>Swift / Web</span><span>Human-in-the-Loop</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="proj">
+            <div class="proj-head">
+              <div class="proj-title">
+                <span class="proj-idx">02</span>
+                <h3 data-en="Yuzhi Coordination · Multi-Agent Trust & Resilience">
+                  屿智协同 · 多智能体动态信任与韧性治理平台
+                </h3>
+              </div>
+              <span class="proj-badge proj-badge--outline" data-en="Team Project · Attack/Defense">大创项目 · 攻防模块负责人</span>
+            </div>
+            <ul class="proj-list">
+              <li data-en="Trust & safety design: Modeled RAG knowledge-base poisoning scenarios (e.g., falsified museum hours) to demonstrate how AI products detect conflicts, recover, and remain auditable.">
+                <b>AI 信任机制：</b>围绕大模型幻觉与数据污染风险，以虚构文旅行程为载体设计冲突检测、纠正恢复与可回溯审计的用户信任闭环。
+              </li>
+              <li data-en="Delivery: Implemented the RAG poisoning injection logic and connected all five closed-loop simulation stages—attack, detection, response, recovery, and audit.">
+                <b>落地成果：</b>负责攻防闭环推演模块，完成 RAG 知识库污染攻击注入逻辑，打通攻击、识别、处置、恢复与审计五阶段链路。
+              </li>
+            </ul>
+            <div class="proj-foot">
+              <div class="tags">
+                <span>RAG Security</span><span>Agent Governance</span><span>Simulation</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="proj">
+            <div class="proj-head">
+              <div class="proj-title">
+                <span class="proj-idx">03</span>
+                <h3 data-en="FloatingIsland · Low-Interruption macOS Utility">
+                  FloatingIsland · macOS 原生低打扰桌面浮窗
+                </h3>
+              </div>
+              <span class="proj-badge" data-en="Solo · Native App">独立产品与开发</span>
+            </div>
+            <ul class="proj-list">
+              <li data-en="Interaction insight: Solved flow-breaking context switches when checking Mac load or jotting notes—keeping tools tucked away until explicitly invoked.">
+                <b>体验洞察：</b>针对查看系统负载和记便签打断工作心流的问题，采用「平时隐身、按需展开、用完即走」的克制交互设计。
+              </li>
+              <li data-en="Engineering: Built with SwiftUI and NSPanel plus an on-demand Metal HUD; tuned the droplet-like collapse motion so transitions feel tactile without distracting.">
+                <b>工程实现：</b>使用 SwiftUI 与 NSPanel 实现原生浮窗与按需展开的 Metal 性能面板，反复调优水滴式收拢动画与帧率表现。
+              </li>
+            </ul>
+            <div class="proj-foot">
+              <div class="tags">
+                <span>SwiftUI</span><span>NSPanel</span><span>Metal HUD</span><span>macOS</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="proj">
+            <div class="proj-head">
+              <div class="proj-title">
+                <span class="proj-idx">04</span>
+                <h3 data-en="AirLink · MCP Multi-Agent Messaging Prototype">
+                  AirLink · 多智能体 MCP 通信与可视化原型
+                </h3>
+              </div>
+              <span class="proj-badge" data-en="Solo · Prototype">独立产品与开发</span>
+            </div>
+            <ul class="proj-list">
+              <li data-en="Product thinking: Modeled single-message dispatch without leaking noisy chat history across agents (Codex / Antigravity / OpenCode / Gemini), complete with status receipts and report export.">
+                <b>产品思考：</b>解决多 Agent 串话与历史污染问题，设计单条消息直传、状态回执与交付单导出机制，并在纸飞机航线动画中直观呈现链路。
+              </li>
+              <li data-en="Workflow: Built through a multi-agent contract-driven workflow (independent modules, strict DOM/API interfaces, and local QA verification).">
+                <b>协作落地：</b>采用多 Agent 契约化拆解与模块联调，独立完成界面视觉、状态机联动与线上发布验证。
+              </li>
+            </ul>
+            <div class="proj-foot">
+              <div class="tags">
+                <span>MCP</span><span>Vanilla JS</span><span>SVG Motion</span><span>Agent HUD</span>
+              </div>
+              <div class="proj-links">
+                <a href="projects/airlink/index.html" target="_blank" rel="noopener noreferrer" data-en="Live Demo ↗">在线体验 ↗</a>
+                <a href="https://github.com/LdxLmx/airlink" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="proj">
+            <div class="proj-head">
+              <div class="proj-title">
+                <span class="proj-idx">05</span>
+                <h3 data-en="Vincent Portfolio & Creative Universe (7 Vanilla Sites)">
+                  个人作品集 & Creative Universe（7 站纯原生交互合集）
+                </h3>
+              </div>
+              <span class="proj-badge" data-en="Live · Open Source">已上线 · 8 仓库开源</span>
+            </div>
+            <ul class="proj-list">
+              <li data-en="Zero-build architecture: Created the bilingual portfolio plus six interactive web artworks (Unfolded, Experiments, After Hours five-voice Christmas music studio, The Long Way, Beyond the Frame, Portal) with zero bundler dependencies.">
+                <b>架构与创意：</b>零构建纯原生交付双语个人主页及 6 站互动艺术（折纸环面、四幕物理/流体、圣诞五声部 Web Audio 八音盒、公路电影、3D 网页剖面、镜湖画廊）。
+              </li>
+              <li data-en="Resilience & QA: Solved Chrome font-blocking failures, enforced DPR pixel caps and background pause, built non-WebGL Canvas 2D / static fallbacks, and shipped all 8 repos on GitHub + Netlify.">
+                <b>稳定性与上线：</b>修复字体阻塞白屏、做好高分屏像素封顶与后台休眠、实现全站无 WebGL 降级兜底，已将 8 个独立仓库推至 GitHub 并部署至 Netlify。
+              </li>
+            </ul>
+            <div class="proj-foot">
+              <div class="tags">
+                <span>WebGL</span><span>Three.js</span><span>Canvas 2D</span><span>Web Audio</span><span>Netlify</span>
+              </div>
+              <div class="proj-links">
+                <a href="https://lidongxiao-portfolio.netlify.app" target="_blank" rel="noopener noreferrer" data-en="Live Site ↗">在线主站 ↗</a>
+                <a href="https://github.com/LdxLmx/vincent-portfolio" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- Right Sidebar -->
+        <aside class="cv-col-side">
+          <div class="side-block">
+            <div class="cv-sec-head">
+              <h2 data-en="02 / Education">02 / 教育背景</h2>
+            </div>
+            <p class="edu-school" data-en="Xiamen University Tan Kah Kee College">
+              厦门大学嘉庚学院
+            </p>
+            <p class="edu-meta" data-en="B.Eng. in Computer Science · Senior (Final Year)">
+              计算机科学与技术 · 本科 · 大四在读
+            </p>
+            <p class="edu-course" data-en="Core Focus: Software Engineering, Data Structures, Computer Networks, Operating Systems, Database Systems, Human-Computer Interaction.">
+              主修方向：软件工程、数据结构、计算机网络、操作系统、数据库与人机交互。
+            </p>
+          </div>
+
+          <div class="side-block">
+            <div class="cv-sec-head">
+              <h2 data-en="03 / Leadership">03 / 校园经历</h2>
+            </div>
+            <p class="side-role" data-en="Head of External Relations">
+              外联部部长
+            </p>
+            <p class="side-org" data-en="Admissions Promotion Center, Admissions Office · XUTKKC">
+              厦门大学嘉庚学院招生办公室招生宣传中心
+            </p>
+            <ul class="side-list">
+              <li data-en="Coordinated external partnerships, outreach resources, and stakeholder communication across admissions campaigns.">
+                负责招生宣传外联合作对接、校内外资源协调与对外沟通推进。
+              </li>
+              <li data-en="Drove cross-team schedules and end-to-end event execution, building strong alignment and multi-track delivery habits.">
+                统筹跨部门协作排期与招生活动落地，具备扎实的多线程推进能力。
+              </li>
+            </ul>
+          </div>
+
+          <div class="side-block">
+            <div class="cv-sec-head">
+              <h2 data-en="04 / Independent">04 / 独立开发与内容</h2>
+            </div>
+            <ul class="side-list">
+              <li data-en="Delivered freelance web landing pages, interactive product demos, and mini programs end-to-end from requirements to launch.">
+                独立承接 Web 落地页、产品 Demo 与小程序从需求沟通到上线的完整交付。
+              </li>
+              <li data-en="Shares desk setups, Swift utilities, and AI workflow content on Xiaohongshu and Bilibili.">
+                在小红书和 B 站持续分享桌搭美学、效率工具与 AI 实践内容。
+              </li>
+            </ul>
+          </div>
+
+          <div class="side-block">
+            <div class="cv-sec-head">
+              <h2 data-en="05 / Skills">05 / 技能矩阵</h2>
+            </div>
+            <div class="skill-group skill-group--accent">
+              <h4 data-en="Product & AI">产品与 AI</h4>
+              <div class="tags">
+                <span data-en="MVP Scoping">MVP 拆解</span>
+                <span data-en="Rapid Prototyping">可交互原型</span>
+                <span>Multi-Agent / MCP</span>
+                <span>RAG</span>
+                <span>oMLX</span>
+                <span data-en="AI Fallback Design">边界与降级设计</span>
+              </div>
+            </div>
+            <div class="skill-group">
+              <h4 data-en="Web Full-Stack">Web 全栈与图形</h4>
+              <div class="tags">
+                <span>HTML / CSS / Sass</span>
+                <span>JavaScript</span>
+                <span>TypeScript</span>
+                <span>React</span>
+                <span>Node.js</span>
+                <span>Python / FastAPI</span>
+                <span>Canvas 2D / WebGL / Three.js</span>
+                <span>Web Audio</span>
+              </div>
+            </div>
+            <div class="skill-group">
+              <h4 data-en="Apple Native">Apple 原生</h4>
+              <div class="tags">
+                <span>Swift</span>
+                <span>SwiftUI</span>
+                <span>UIKit</span>
+                <span>NSPanel</span>
+                <span>Metal HUD</span>
+                <span>watchOS</span>
+              </div>
+            </div>
+            <div class="skill-group">
+              <h4 data-en="Engineering & Shipping">工程与上线</h4>
+              <div class="tags">
+                <span>Git / SSH / GitHub</span>
+                <span>Netlify</span>
+                <span>Chrome CDP QA</span>
+                <span data-en="Responsive / A11y">响应式与无障碍</span>
+              </div>
+            </div>
+          </div>
+        </aside>
       </div>
-      <div class="section">
-        <h2 data-en="01 / EDUCATION">01 / 教育背景</h2>
-        <p
-          data-en="Xiamen University Tan Kah Kee College · Computer Science · Final year"
-        >
-          厦门大学嘉庚学院 · 计算机专业 · 大四在读
-        </p>
-      </div>
-      <div class="section">
-        <h2 data-en="02 / SELECTED PROJECTS">02 / 项目经历</h2>
-        <h3 data-en="GAIA · Multi-agent assistant, in development">
-          GAIA · 多智能体助手，开发中
-        </h3>
-        <p
-          data-en="I run models locally on a Mac Studio with oMLX. I’m building an assistant that combines local inference with cloud APIs so specialized agents can work together in one chat."
-        >
-          使用 oMLX 在 Mac Studio 上运行本地模型。正在开发端云协同的桌面助手，由
-          GAIA 统筹任务，让多个智能体在同一聊天窗口中分工协作。
-        </p>
-        <h3 data-en="FloatingIsland · Native macOS utility">
-          FloatingIsland · macOS 原生桌面工具
-        </h3>
-        <p
-          data-en="Built a panel with SwiftUI and NSPanel for quick notes and an on-demand Metal HUD. Refined the droplet-like collapse animation to keep interruptions brief."
-        >
-          用 SwiftUI 和 NSPanel 实现桌面浮窗，提供快捷便签和按需展开的 Metal
-          性能面板。调整水滴式收拢动效，让用户查看负载后能快速回到当前任务。
-        </p>
-        <h3 data-en="Yuzhi Coordination · Team member, in progress">
-          屿智协同 · 大学生创新训练项目，组员，进行中
-        </h3>
-        <p
-          data-en="Developed the attack and defense simulation module for a multi-agent tourism platform. Implemented simulated RAG knowledge base poisoning and connected the attack, detection, response, recovery and audit stages."
-        >
-          参与面向文旅任务链路的多智能体动态信任与韧性治理平台开发。负责攻防闭环推演模块，完成
-          RAG 知识库污染攻击注入逻辑，打通攻击、识别、处置、恢复和审计五个阶段。
-        </p>
-        <h3 data-en="V / Workspace · Interactive portfolio">
-          V / Workspace · 交互式个人主页
-        </h3>
-        <p
-          data-en="Built a bilingual, responsive portfolio with vanilla JavaScript, SVG and Canvas. Implemented scroll-driven transitions, pointer-following video previews and a five-stage interactive simulation."
-        >
-          用原生 JavaScript、SVG 和 Canvas
-          搭建双语响应式网站，实现滚动转场、鼠标跟随视频预览和五阶段交互推演。
-        </p>
-        <h3 data-en="AirLink · Multi-agent messaging prototype">
-          AirLink · 多智能体通信交互原型
-        </h3>
-        <p
-          data-en="Interactive prototype illustrating single-message MCP routing, receipts, and delivery-report export across local agents (Codex / Antigravity / OpenCode / Gemini) with paper-plane flight choreography."
-        >
-          展示本地多智能体（Codex / Antigravity / OpenCode / Gemini）通过 MCP
-          与纸飞机可视化完成单条消息路由、回执与交付单导出的交互原型。
-        </p>
-        <h3 data-en="Creative Universe · 6 vanilla interactive web artworks">
-          Creative Universe · 6 站纯原生交互艺术合集
-        </h3>
-        <p
-          data-en="Zero-build collection of six offline-ready WebGL, Canvas 2D, Three.js, and Web Audio works (Unfolded, Experiments, After Hours five-voice music studio, The Long Way, Beyond the Frame, and Portal) with bidirectional navigation and non-WebGL fallbacks."
-        >
-          零构建纯原生 WebGL / Canvas 2D / Three.js / Web Audio 六站合集（Unfolded、Experiments、After
-          Hours 圣诞五声部八音盒、The Long Way、Beyond the Frame、Portal），全站支持离线运行、双向导航与无
-          WebGL 优雅降级。
-        </p>
-      </div>
-      <div class="section">
-        <h2 data-en="03 / CAMPUS LEADERSHIP & INDEPENDENT WORK">
-          03 / 校园经历与独立开发
-        </h2>
-        <h3
-          data-en="Head of External Relations · Admissions Promotion Center, Admissions Office, Xiamen University Tan Kah Kee College"
-        >
-          厦门大学嘉庚学院招生办公室招生宣传中心 · 外联部部长
-        </h3>
-        <p
-          data-en="Led external outreach, partner coordination, and cross-team admissions publicity campaigns, building strong communication and multi-track execution skills."
-        >
-          负责招生宣传外联合作对接、校内外资源协调与跨部门招生活动落地推进，具备良好的沟通统筹与多线程项目执行能力。
-        </p>
-        <h3 data-en="Independent development & content creation">
-          独立开发与内容创作
-        </h3>
-        <p
-          data-en="Freelance work includes landing pages, demos and mini programs. I share desk setups and technology content on Xiaohongshu and Bilibili."
-        >
-          独立承接 Web 落地页、产品 Demo 和小程序开发，在小红书和 B
-          站分享桌搭与科技内容。
-        </p>
-      </div>
-      <div class="section">
-        <h2 data-en="04 / TECHNOLOGIES">04 / 技术栈</h2>
-        <p>
-          HTML · CSS · Sass · JavaScript · TypeScript · React · Node.js · Python
-          · FastAPI
-        </p>
-        <p>Swift · SwiftUI · UIKit · watchOS</p>
-      </div>
+
+      <footer class="cv-foot">
+        <span data-en="LI DONGXIAO / XIAMEN, CN">李东晓 / XIAMEN, CN</span>
+        <a href="https://lidongxiao-portfolio.netlify.app" target="_blank" rel="noopener noreferrer">
+          lidongxiao-portfolio.netlify.app ↗
+        </a>
+      </footer>
     </main>
+
     <script>
       const control = document.getElementById("lang");
       const texts = Array.from(document.querySelectorAll("[data-en]"));
-      for (const node of texts) node.dataset.zh = node.textContent;
+      for (const node of texts) node.dataset.zhHtml = node.innerHTML;
       function translate(en) {
         document.documentElement.lang = en ? "en" : "zh-CN";
-        for (const node of texts)
-          node.textContent = en ? node.dataset.en : node.dataset.zh;
+        for (const node of texts) {
+          if (en) node.textContent = node.dataset.en;
+          else node.innerHTML = node.dataset.zhHtml;
+        }
         control.textContent = en ? "中文" : "EN";
-        document.querySelector(".controls-resume a").href = en
+        document.querySelector(".cv-back").href = en
           ? "index.html?lang=en#contact"
           : "index.html#contact";
       }

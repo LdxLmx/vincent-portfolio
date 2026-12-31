@@ -1,0 +1,703 @@
+/* Editorial Résumé — Vincent Portfolio System (#0b0908 / #ffea00 / #f8f6ee) */
+html {
+  background: #141312;
+  scroll-behavior: smooth;
+}
+body {
+  background: #141312;
+  color: var(--ink);
+  font: 400 1.4rem/1.62 Plex, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  padding-bottom: 5.6rem;
+}
+
+/* ---------- Sticky Action Bar ---------- */
+.cv-bar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(11, 9, 8, 0.94);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(248, 246, 238, 0.16);
+  color: var(--paper);
+}
+.cv-bar-inner {
+  max-width: 108rem;
+  margin: 0 auto;
+  padding: 1.2rem 2.4rem;
+  display: flex;
+  align-items: center;
+  gap: 1.4rem;
+}
+.cv-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  margin-right: auto;
+  font: 500 1.3rem/1 Plex, "PingFang SC", sans-serif;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  transition: color 0.2s var(--ease);
+}
+.cv-back img {
+  width: 2.2rem;
+  height: 2.2rem;
+  display: block;
+}
+.cv-back:hover {
+  color: var(--yellow);
+}
+.cv-bar-btn {
+  padding: 0.85rem 1.45rem;
+  font: 500 1.25rem/1 Plex, "PingFang SC", sans-serif;
+  letter-spacing: 0.05em;
+  border: 1px solid rgba(248, 246, 238, 0.32);
+  color: var(--paper);
+  transition: background 0.2s var(--ease), color 0.2s var(--ease), border-color 0.2s var(--ease);
+}
+.cv-bar-btn:hover {
+  border-color: var(--yellow);
+  color: var(--yellow);
+}
+.cv-bar-btn--primary {
+  background: var(--yellow);
+  color: var(--ink);
+  border-color: var(--yellow);
+  font-weight: 600;
+}
+.cv-bar-btn--primary:hover {
+  background: var(--paper);
+  border-color: var(--paper);
+  color: var(--ink);
+}
+
+/* ---------- Main Architectural Sheet ---------- */
+.cv-sheet {
+  position: relative;
+  max-width: 108rem;
+  margin: 3.2rem auto 0;
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  box-shadow: 0 32px 90px rgba(0, 0, 0, 0.55);
+  overflow: hidden;
+}
+
+/* ---------- Signature Yellow Masthead ---------- */
+.cv-hero {
+  background: var(--yellow);
+  border-bottom: 2px solid var(--ink);
+  padding: clamp(2.4rem, 4vw, 4rem) clamp(2rem, 4vw, 4.4rem) 0;
+}
+.cv-hero-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  font: 600 1.15rem/1 Plex, "PingFang SC", sans-serif;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding-bottom: 1.6rem;
+  border-bottom: 1px solid rgba(11, 9, 8, 0.28);
+}
+.cv-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+.cv-eyebrow .slashes {
+  width: 1.7em;
+  height: 0.85em;
+  margin-left: 0;
+}
+.cv-hero-main {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1.8rem 2.4rem;
+  padding: clamp(2rem, 3vw, 2.8rem) 0 clamp(2rem, 3vw, 2.6rem);
+}
+.cv-name-wrap {
+  flex: 1 1 46rem;
+  min-width: 0;
+}
+.cv-hero h1 {
+  font: 400 clamp(5.8rem, 10.5vw, 9.2rem)/0.92 Anton, Impact, sans-serif;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.18em;
+}
+.cv-hero h1 .cn-name {
+  font: 700 clamp(2.4rem, 3.8vw, 3.6rem)/1 "PingFang SC", "Hiragino Sans GB", Space, sans-serif;
+  letter-spacing: 0.08em;
+  color: var(--ink);
+}
+.cv-role {
+  margin-top: 1.1rem;
+  font: 600 clamp(1.5rem, 1.9vw, 1.95rem)/1.35 Space, "PingFang SC", sans-serif;
+  color: var(--ink);
+  letter-spacing: 0.01em;
+}
+.cv-summary {
+  flex: 0 1 35rem;
+  max-width: 35rem;
+  font: 500 1.3rem/1.6 "PingFang SC", Plex, sans-serif;
+  color: rgba(11, 9, 8, 0.86);
+  border-left: 2.5px solid var(--ink);
+  padding-left: 1.4rem;
+}
+
+/* Contact Strip */
+.cv-contact {
+  display: grid;
+  grid-template-columns: 0.72fr 1.05fr 0.98fr 1.35fr;
+  border-top: 1.5px solid var(--ink);
+  margin: 0 calc(clamp(2rem, 4vw, 4.4rem) * -1);
+}
+.cv-contact-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 1.15rem clamp(1.4rem, 2.2vw, 2.2rem);
+  border-right: 1px solid rgba(11, 9, 8, 0.35);
+  font: 500 1.22rem/1.35 Plex, "PingFang SC", sans-serif;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  transition: background 0.18s var(--ease);
+}
+.cv-contact-item:last-child {
+  border-right: 0;
+}
+.cv-contact-item small {
+  font: 600 0.95rem/1 Plex, sans-serif;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(11, 9, 8, 0.58);
+}
+a.cv-contact-item:hover {
+  background: var(--ink);
+  color: var(--yellow);
+}
+a.cv-contact-item:hover small {
+  color: rgba(255, 234, 0, 0.72);
+}
+
+/* ---------- 3-Pillar Capability Strip ---------- */
+.cv-pillars {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  background: #fffef8;
+  border-bottom: 1.5px solid var(--ink);
+}
+.cv-pillar {
+  padding: 1.7rem clamp(1.8rem, 2.6vw, 2.8rem);
+  border-right: 1px solid rgba(11, 9, 8, 0.22);
+}
+.cv-pillar:last-child {
+  border-right: 0;
+}
+.cv-pillar-num {
+  display: inline-block;
+  font: 600 1rem/1 Plex, monospace;
+  letter-spacing: 0.08em;
+  background: var(--ink);
+  color: var(--yellow);
+  padding: 0.25rem 0.55rem;
+  margin-bottom: 0.75rem;
+}
+.cv-pillar h3 {
+  font: 700 1.48rem/1.3 Space, "PingFang SC", sans-serif;
+  color: var(--ink);
+  margin-bottom: 0.35rem;
+}
+.cv-pillar p {
+  font: 400 1.2rem/1.55 "PingFang SC", Plex, sans-serif;
+  color: #363330;
+}
+
+/* ---------- Main 2-Column Editorial Grid ---------- */
+.cv-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.82fr) minmax(0, 1fr);
+}
+.cv-col-main {
+  padding: clamp(2.2rem, 3vw, 3.2rem) clamp(2rem, 3.2vw, 3.6rem);
+}
+.cv-col-side {
+  background: #f2efe5;
+  border-left: 1.5px solid var(--ink);
+  padding: clamp(2.2rem, 3vw, 3.2rem) clamp(1.8rem, 2.6vw, 2.8rem);
+}
+
+.cv-sec-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  padding-bottom: 0.7rem;
+  border-bottom: 2px solid var(--ink);
+  margin-bottom: 1.6rem;
+}
+.cv-sec-head h2 {
+  font: 700 1.38rem/1.2 Plex, "PingFang SC", sans-serif;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink);
+  margin: 0;
+}
+.cv-sec-head span {
+  font: 500 1.05rem/1 Plex, monospace;
+  letter-spacing: 0.08em;
+  color: #5c5750;
+  text-transform: uppercase;
+}
+
+/* Project Entries */
+.proj {
+  padding: 1.5rem 0;
+  border-bottom: 1px solid rgba(11, 9, 8, 0.22);
+  break-inside: avoid;
+}
+.proj:first-of-type {
+  padding-top: 0.2rem;
+}
+.proj:last-of-type {
+  border-bottom: 0;
+  padding-bottom: 0.2rem;
+}
+.proj-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.6rem 1.2rem;
+  margin-bottom: 0.55rem;
+}
+.proj-title {
+  display: flex;
+  align-items: baseline;
+  gap: 0.8rem;
+  min-width: 0;
+}
+.proj-idx {
+  font: 600 1.15rem/1 Plex, monospace;
+  color: #5b564e;
+}
+.proj-title h3 {
+  font: 700 1.62rem/1.28 Space, "PingFang SC", sans-serif;
+  color: var(--ink);
+  margin: 0;
+}
+.proj-badge {
+  font: 600 1.04rem/1 Plex, "PingFang SC", sans-serif;
+  padding: 0.3rem 0.7rem;
+  border: 1px solid var(--ink);
+  background: var(--yellow);
+  color: var(--ink);
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+.proj-badge--outline {
+  background: transparent;
+}
+.proj-list {
+  list-style: none;
+  margin: 0.65rem 0 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+.proj-list li {
+  position: relative;
+  padding-left: 1.35rem;
+  font: 400 1.28rem/1.6 "PingFang SC", Plex, sans-serif;
+  color: #24211f;
+}
+.proj-list li::before {
+  content: "";
+  position: absolute;
+  left: 0.1rem;
+  top: 0.72em;
+  width: 0.55rem;
+  height: 0.55rem;
+  background: var(--ink);
+}
+.proj-list li b {
+  font-weight: 700;
+  color: var(--ink);
+}
+.proj-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.7rem 1.2rem;
+}
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+.tags span {
+  font: 500 1.02rem/1 Plex, monospace;
+  padding: 0.28rem 0.62rem;
+  border: 1px solid rgba(11, 9, 8, 0.32);
+  color: #2c2926;
+  background: #fffef8;
+}
+.proj-links {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  font: 600 1.12rem/1 Plex, "PingFang SC", sans-serif;
+}
+.proj-links a {
+  text-decoration: underline;
+  text-underline-offset: 0.28em;
+  text-decoration-thickness: 1.5px;
+}
+.proj-links a:hover {
+  background: var(--ink);
+  color: var(--yellow);
+  text-decoration: none;
+  padding: 0.12rem 0.35rem;
+  margin: -0.12rem -0.35rem;
+}
+
+/* Sidebar Blocks */
+.side-block {
+  margin-bottom: 2.3rem;
+  break-inside: avoid;
+}
+.side-block:last-child {
+  margin-bottom: 0;
+}
+.edu-school {
+  font: 700 1.52rem/1.35 Space, "PingFang SC", sans-serif;
+  color: var(--ink);
+}
+.edu-meta {
+  font: 500 1.22rem/1.55 "PingFang SC", Plex, sans-serif;
+  color: #363330;
+  margin-top: 0.3rem;
+}
+.edu-course {
+  font: 400 1.15rem/1.55 "PingFang SC", Plex, sans-serif;
+  color: #544f48;
+  margin-top: 0.55rem;
+  padding-top: 0.55rem;
+  border-top: 1px dashed rgba(11, 9, 8, 0.28);
+}
+.side-role {
+  font: 700 1.42rem/1.38 Space, "PingFang SC", sans-serif;
+  color: var(--ink);
+  margin-bottom: 0.35rem;
+}
+.side-org {
+  font: 600 1.16rem/1.4 "PingFang SC", Plex, sans-serif;
+  color: #524d46;
+  margin-bottom: 0.65rem;
+}
+.side-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+.side-list li {
+  position: relative;
+  padding-left: 1.2rem;
+  font: 400 1.22rem/1.55 "PingFang SC", Plex, sans-serif;
+  color: #262320;
+}
+.side-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.72em;
+  width: 0.5rem;
+  height: 2px;
+  background: var(--ink);
+}
+
+/* Skill Matrix */
+.skill-group {
+  margin-bottom: 1.25rem;
+}
+.skill-group:last-child {
+  margin-bottom: 0;
+}
+.skill-group h4 {
+  font: 700 1.12rem/1.2 Plex, "PingFang SC", sans-serif;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ink);
+  margin-bottom: 0.55rem;
+}
+.skill-group .tags span {
+  background: var(--paper);
+}
+.skill-group--accent .tags span {
+  background: var(--yellow);
+  border-color: var(--ink);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* ---------- Footer Strip ---------- */
+.cv-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.8rem 1.6rem;
+  background: var(--ink);
+  color: var(--paper);
+  padding: 1.25rem clamp(2rem, 4vw, 4.4rem);
+  font: 500 1.12rem/1.3 Plex, "PingFang SC", sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.cv-foot a {
+  color: var(--yellow);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 900px) {
+  .cv-sheet {
+    margin: 0;
+    border-left: 0;
+    border-right: 0;
+    border-top: 0;
+    box-shadow: none;
+  }
+  .cv-contact {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .cv-contact-item:nth-child(2) {
+    border-right: 0;
+  }
+  .cv-contact-item:nth-child(1),
+  .cv-contact-item:nth-child(2) {
+    border-bottom: 1px solid rgba(11, 9, 8, 0.35);
+  }
+  .cv-pillars {
+    grid-template-columns: 1fr;
+  }
+  .cv-pillar {
+    border-right: 0;
+    border-bottom: 1px solid rgba(11, 9, 8, 0.22);
+  }
+  .cv-pillar:last-child {
+    border-bottom: 0;
+  }
+  .cv-grid {
+    grid-template-columns: 1fr;
+  }
+  .cv-col-side {
+    border-left: 0;
+    border-top: 1.5px solid var(--ink);
+  }
+}
+
+@media (max-width: 520px) {
+  .cv-bar-inner {
+    padding: 1rem 1.4rem;
+    gap: 0.8rem;
+  }
+  .cv-bar-btn {
+    padding: 0.75rem 1.05rem;
+    font-size: 1.15rem;
+  }
+  .cv-contact {
+    grid-template-columns: 1fr;
+  }
+  .cv-contact-item {
+    border-right: 0;
+    border-bottom: 1px solid rgba(11, 9, 8, 0.3);
+    padding: 0.95rem 2rem;
+  }
+  .cv-contact-item:last-child {
+    border-bottom: 0;
+  }
+  .cv-summary {
+    max-width: 100%;
+  }
+}
+
+/* ---------- A4 Print / PDF Export ---------- */
+@page {
+  size: A4;
+  margin: 7mm;
+}
+@media print {
+  html,
+  body {
+    background: #fff !important;
+    padding: 0 !important;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  .cv-bar {
+    display: none !important;
+  }
+  .cv-sheet {
+    max-width: none;
+    margin: 0;
+    border: 1.5px solid var(--ink);
+    box-shadow: none;
+  }
+  .cv-hero {
+    padding: 14pt 18pt 0;
+  }
+  .cv-hero-top {
+    font-size: 7.2pt;
+    padding-bottom: 7pt;
+  }
+  .cv-hero-main {
+    padding: 10pt 0 11pt;
+    gap: 10pt 18pt;
+    flex-wrap: nowrap;
+  }
+  .cv-hero h1 {
+    font-size: 40pt;
+  }
+  .cv-hero h1 .cn-name {
+    font-size: 18pt;
+  }
+  .cv-role {
+    font-size: 9.5pt;
+    margin-top: 4pt;
+  }
+  .cv-summary {
+    max-width: 210pt;
+    font-size: 7.6pt;
+    line-height: 1.45;
+    padding-left: 8pt;
+  }
+  .cv-contact {
+    grid-template-columns: 0.7fr 1.05fr 0.98fr 1.38fr !important;
+    margin: 0 -18pt;
+  }
+  .cv-contact-item {
+    padding: 6pt 10pt;
+    font-size: 7.2pt;
+    border-right: 1px solid rgba(11, 9, 8, 0.35) !important;
+    border-bottom: 0 !important;
+  }
+  .cv-contact-item small {
+    font-size: 5.8pt;
+  }
+  .cv-pillars {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+  .cv-pillar {
+    padding: 8pt 12pt;
+    border-right: 1px solid rgba(11, 9, 8, 0.22) !important;
+    border-bottom: 0 !important;
+  }
+  .cv-pillar-num {
+    font-size: 6pt;
+    padding: 1.5pt 4pt;
+    margin-bottom: 3pt;
+  }
+  .cv-pillar h3 {
+    font-size: 8.6pt;
+    margin-bottom: 2pt;
+  }
+  .cv-pillar p {
+    font-size: 6.9pt;
+    line-height: 1.38;
+  }
+  .cv-grid {
+    grid-template-columns: 1.85fr 1fr !important;
+  }
+  .cv-col-main {
+    padding: 12pt 16pt;
+  }
+  .cv-col-side {
+    padding: 12pt 14pt;
+    border-left: 1.2pt solid var(--ink) !important;
+    border-top: 0 !important;
+  }
+  .cv-sec-head {
+    margin-bottom: 8pt;
+    padding-bottom: 4pt;
+  }
+  .cv-sec-head h2 {
+    font-size: 8.4pt;
+  }
+  .cv-sec-head span {
+    font-size: 6.2pt;
+  }
+  .proj {
+    padding: 8pt 0;
+  }
+  .proj-idx {
+    font-size: 7pt;
+  }
+  .proj-title h3 {
+    font-size: 9.4pt;
+  }
+  .proj-badge {
+    font-size: 6.2pt;
+    padding: 1.5pt 4.5pt;
+  }
+  .proj-list {
+    margin: 4pt 0 5pt;
+    gap: 2.5pt;
+  }
+  .proj-list li {
+    font-size: 7.4pt;
+    line-height: 1.44;
+    padding-left: 8pt;
+  }
+  .proj-list li::before {
+    width: 3pt;
+    height: 3pt;
+    top: 0.65em;
+  }
+  .tags span {
+    font-size: 6pt;
+    padding: 1.5pt 3.5pt;
+  }
+  .proj-links {
+    font-size: 6.5pt;
+    gap: 6pt;
+  }
+  .side-block {
+    margin-bottom: 12pt;
+  }
+  .edu-school {
+    font-size: 8.8pt;
+  }
+  .edu-meta,
+  .edu-course,
+  .side-list li {
+    font-size: 7.2pt;
+    line-height: 1.42;
+  }
+  .side-role {
+    font-size: 8.2pt;
+  }
+  .side-org {
+    font-size: 7pt;
+    margin-bottom: 4pt;
+  }
+  .skill-group {
+    margin-bottom: 7pt;
+  }
+  .skill-group h4 {
+    font-size: 6.8pt;
+    margin-bottom: 3pt;
+  }
+  .cv-foot {
+    padding: 7pt 18pt;
+    font-size: 6.8pt;
+  }
+}
