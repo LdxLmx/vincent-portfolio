@@ -1,5 +1,7 @@
 # 李东晓 — 个人作品集
 
+🌐 **在线演示（Netlify）**：[https://lidongxiao-portfolio.netlify.app](https://lidongxiao-portfolio.netlify.app)
+
 零构建、纯原生、可离线打开的完整个人作品集与全部独立交互作品合集。打开根目录 `index.html` 即可浏览 **李东晓个人主页**，并通过目录/演示预览进入 **FloatingIsland**、**GAIA**、**AirLink** 与 **Creative Universe（6 件互动作品）**。
 
 ## 目录结构
