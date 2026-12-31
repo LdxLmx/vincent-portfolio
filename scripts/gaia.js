@@ -473,7 +473,7 @@
     });
   }
 
-  dialog.showProject=(source, initialStep=0)=>{
+  dialog.showProject=(source, initialStep=0, covered=false)=>{
     if(dialog.open) {
       if(initialStep !== undefined) go(initialStep);
       return;
@@ -497,7 +497,7 @@
     expansion=startSize=0;
     flightControl=null;
     changedAt=-1000;
-    opening=(reduce.matches || step>0)?-750:185;
+    opening=(reduce.matches || step>0)?-750:(covered?340:185);
     bench.start(go);
     finale.start(go,leave);
     dialog.showModal();
@@ -511,7 +511,7 @@
     }
     updateRail(step, true);
     observer.observe(stage);
-    if(canAnimate() && source) aperture(false);
+    if(canAnimate() && source && !covered) aperture(false);
     sync();
   };
   function leave() {

@@ -76,7 +76,7 @@ all("[data-index]").forEach((control) =>
   }),
 );
 
-const canvas = $("canvas");
+const canvas = $(".hero canvas");
 const ctx = canvas.getContext("2d");
 let width, height;
 function layout() {

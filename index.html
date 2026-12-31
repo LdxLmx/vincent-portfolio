@@ -26,7 +26,7 @@
     </script>
     <link rel="preload" as="image" href="assets/mountain-mist.webp" />
     <link rel="stylesheet" href="styles/style.css" />
-    <link rel="stylesheet" href="styles/opening.css" />
+    <link rel="stylesheet" href="styles/opening.css?v=ash1" />
     <script>
       // A reload restarts the narrative. A fresh deep link still opens its chapter.
       const navigation = performance.getEntriesByType("navigation")[0];
@@ -56,18 +56,19 @@
         );
       }
     </script>
-    <script src="scripts/opening.js" defer></script>
-    <script src="scripts/main.js" defer></script>
+    <script src="scripts/ash.js?v=ash1" defer></script>
+    <script src="scripts/opening.js?v=ash1" defer></script>
+    <script src="scripts/main.js?v=ash1" defer></script>
     <link rel="stylesheet" href="styles/showcase.css?v=universe2">
     <link rel="stylesheet" href="styles/gaia.css?v=warm-2">
     <link rel="stylesheet" href="styles/gaia-workbench.css?v=warm-2">
     <script src="scripts/gaia-workbench.js?v=warm-2" defer></script>
     <link rel="stylesheet" href="styles/gaia-finale.css?v=warm-2">
     <script src="scripts/gaia-finale.js?v=warm-2" defer></script>
-    <script src="scripts/gaia.js?v=warm-2" defer></script>
+    <script src="scripts/gaia.js?v=ash1" defer></script>
     <link rel="stylesheet" href="styles/island.css">
-    <script src="scripts/island.js" defer></script>
-    <script src="scripts/showcase.js?v=folio3" defer></script>
+    <script src="scripts/island.js?v=ash1" defer></script>
+    <script src="scripts/showcase.js?v=ash1" defer></script>
   <link rel="stylesheet" href="styles/research.css">
     <script src="scripts/research.js" defer></script>
     <link rel="stylesheet" href="styles/closing.css">
@@ -96,25 +97,8 @@
       </symbol>
     </svg>
     <div class="boot" hidden>
-      <div class="boot__curtain"></div>
-      <div class="boot__frame"></div>
-      <div class="boot__center" aria-hidden="true">
-        <svg viewBox="0 0 56 40">
-          <defs>
-            <clipPath id="v-silhouette">
-              <path d="M0 2h13l11 23L39 2h15L28 39h-9zM17 2h16l-9 14z" />
-            </clipPath>
-          </defs>
-          <g clip-path="url(#v-silhouette)" fill="currentColor">
-            <rect width="9.15" height="40" />
-            <rect x="9" width="9.15" height="40" />
-            <rect x="18" width="9.15" height="40" />
-            <rect x="27" width="9.15" height="40" />
-            <rect x="36" width="9.15" height="40" />
-            <rect x="45" width="9.15" height="40" />
-          </g>
-        </svg>
-      </div>
+      <img class="boot__mark" src="assets/v.svg" alt="" />
+      <div class="boot__meter" aria-hidden="true"><i class="slashes"></i><span></span></div>
       <button class="boot__skip" type="button" aria-label="跳过开场" data-en-aria-label="Skip intro">SKIP <span>↗</span></button>
     </div>
     <main><div class="first-act" id="home">

@@ -182,7 +182,7 @@
     standalone.href = "projects/" + entry.page +
       (entry.file === "after-hours" && language() ? "?lang=en" : "");
   }
-  creative.showProject = (source, entry) => {
+  creative.showProject = (source, entry, covered) => {
     returnPoint = { source, y: window.scrollY };
     frame = document.createElement("iframe");
     frame.allow = "fullscreen";
@@ -191,7 +191,7 @@
     creative.append(frame);
     creative.showModal();
     frame.focus({ preventScroll: true });
-    if (!still.matches) {
+    if (!covered && !still.matches) {
       creative.animate([
         { clipPath: "inset(12% 18%)", opacity: 0.4 },
         { clipPath: "inset(0)", opacity: 1 },
@@ -220,13 +220,23 @@
   const hit = one(".viewer-hit");
   let preview;
   function openDetail() {
-    if (!viewer.open || !preview?.project) return;
+    if (!viewer.open || !preview?.project || preview.entering) return;
     const { project, source, entry } = preview;
+    preview.entering = true;
     movie.pause();
-    viewer.close();
-    if (entry.page) creative.showProject(source, entry);
-    else project.showProject(source);
-    schedule();
+    let loaded = project !== airlink && project !== creative;
+    function swap(covered = false) {
+      viewer.close();
+      if (entry.page) creative.showProject(source, entry, covered);
+      else project.showProject(source, 0, covered);
+      if (!loaded) {
+        const dest = project.querySelector("iframe");
+        dest.addEventListener("load", () => { loaded = true; }, {once:true});
+      }
+      schedule();
+    }
+    if (still.matches || !window.ashTransition) swap();
+    else window.ashTransition({host:viewer, next:project, swap, ready:()=>loaded});
   }
   enter.onclick = hit.onclick = openDetail;
   function show(entry, source) {

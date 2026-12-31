@@ -820,7 +820,7 @@
   }
 
   const ro = new ResizeObserver(measure);
-  dialog.showProject = (source = null, initialStep = 0) => {
+  dialog.showProject = (source = null, initialStep = 0, covered = false) => {
     if (dialog.open) {
       go(initialStep);
       return;
@@ -843,7 +843,7 @@
     measure();
     ro.observe(stage);
     if (!reduced.matches && source) {
-      animateIris(false);
+      if (!covered) animateIris(false);
       if (!initialStep)
         for (const [i, el] of [...heroTitle.children, q(".is-config")].entries()) {
           el.animate(
@@ -851,7 +851,7 @@
               { opacity: 0, translate: "0 24px" },
               { opacity: 1, translate: "0 0" },
             ],
-            { duration: 560, delay: 100 + 65 * i, easing: "cubic-bezier(.18,.76,.22,1)", fill: "backwards" },
+            { duration: 560, delay: (covered ? 362 : 100) + 65 * i, easing: "cubic-bezier(.18,.76,.22,1)", fill: "backwards" },
           );
         }
     }
